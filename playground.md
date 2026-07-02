@@ -248,6 +248,24 @@ The toolbar's **Load schema…** dropdown lists every schema in the current weav
 
 ---
 
+## Table component
+
+Drag **Table** from the palette (under **Table**). You get a ready-made structure:
+
+- **Table.Header** — column titles (hidden from palette; created by preset)
+- **Table.Row** — body cells (drag **Table · Row** to add more rows)
+- **Table.Footer** — footer cells (preset)
+
+### Columns property
+
+Select the **Table** node and set **Columns** in Properties. Header, every row, and footer automatically gain or lose **Table.Cell** children to match.
+
+### Editing cell content
+
+Select any cell on the canvas and edit **Text content** in Properties. Header cells drive the **Mobile label** on body/footer cells when column count changes.
+
+---
+
 ## Known limitations / next steps
 
 - **No live weave refresh after save** — reload to see a newly saved schema in routing.

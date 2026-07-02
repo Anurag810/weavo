@@ -289,5 +289,62 @@ Modal.Header = ({ children, onClose }) => (
 Modal.Body = ({ children }) => <div className="weavo-modal-body">{children}</div>;
 Modal.Footer = ({ children }) => <div className="weavo-modal-footer">{children}</div>;
 
+// ================= Table =================
+const TableCellContext = React.createContext("cell");
 
+export const Table = ({ children, className = "", columnCount: _columnCount, ...props }) => {
+  const kids = React.Children.toArray(children);
+  const header = kids.find((child) => child.type?.displayName === "TableHeader");
+  const rows = kids.filter((child) => child.type?.displayName === "TableRow");
+  const footer = kids.find((child) => child.type?.displayName === "TableFooter");
+
+  return (
+    <div className={`weavo-table-wrap ${className}`.trim()} {...props}>
+      <table className="weavo-table">
+        {header}
+        {rows.length > 0 && <tbody>{rows}</tbody>}
+        {footer}
+      </table>
+    </div>
+  );
+};
+
+Table.Header = ({ children, className = "" }) => (
+  <TableCellContext.Provider value="header">
+    <thead className={`weavo-table-header ${className}`.trim()}>
+      <tr>{children}</tr>
+    </thead>
+  </TableCellContext.Provider>
+);
+Table.Header.displayName = "TableHeader";
+
+Table.Row = ({ children, className = "" }) => (
+  <TableCellContext.Provider value="cell">
+    <tr className={`weavo-table-row ${className}`.trim()}>{children}</tr>
+  </TableCellContext.Provider>
+);
+Table.Row.displayName = "TableRow";
+
+Table.Footer = ({ children, className = "" }) => (
+  <TableCellContext.Provider value="cell">
+    <tfoot className={`weavo-table-footer ${className}`.trim()}>
+      <tr>{children}</tr>
+    </tfoot>
+  </TableCellContext.Provider>
+);
+Table.Footer.displayName = "TableFooter";
+
+Table.Cell = ({ children, className = "", ...props }) => {
+  const variant = React.useContext(TableCellContext);
+  const Tag = variant === "header" ? "th" : "td";
+  return (
+    <Tag className={`weavo-table-cell ${className}`.trim()} {...props}>
+      {children}
+    </Tag>
+  );
+};
+
+export { Panel } from "./Panel.jsx";
+export { Field } from "./Field.jsx";
+export { ColorInput } from "./ColorInput.jsx";
 

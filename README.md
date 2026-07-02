@@ -196,6 +196,7 @@ A **Weave** is a named collection of related schemas. Terminology:
 | **Weave**            | A group of schemas (e.g. landing + components + search) |
 | **Loom** *(planned)* | Top-level project/workspace containing weaves           |
 
+For weave vs schema responsibilities, app isolation, and the future `#/{weaveId}/{schemaId}` routing contract, see **[framework-architecture.md](framework-architecture.md)**.
 
 ### Weave manifest (`app.weave.json`)
 
@@ -216,9 +217,11 @@ Register new schema files in `src/weave/schema-registry.js`, then reference them
 
 ### Switching schemas
 
-**Hash routing** — link to `#/components`, `#/search`, `#/landing`
+**Hash routing (today)** — `#/landing`, `#/components`, `#/search` (single default weave `app`).
 
-**Listener** — bind `loadSchema` on any button:
+**Hash routing (target)** — `#/{weaveId}/{schemaId}` e.g. `#/app/landing` for multi-app isolation. Details in [framework-architecture.md](framework-architecture.md).
+
+**Listener** — bind `loadSchema` on any button (schema id must exist in the active weave):
 
 ```json
 {

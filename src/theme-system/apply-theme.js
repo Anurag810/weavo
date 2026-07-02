@@ -1,4 +1,9 @@
-import { THEME_STORAGE_KEY, getTheme, isKnownTheme } from "./theme-registry.js";
+import {
+  THEME_STORAGE_KEY,
+  getTheme,
+  getThemeBase,
+  isKnownTheme,
+} from "./theme-registry.js";
 import { THEME_TOKEN_KEYS, validateThemeTokens } from "./token-keys.js";
 
 const CUSTOM_TOKEN_ATTR = "data-weavo-custom-theme";
@@ -29,7 +34,7 @@ function applyCustomTokens(tokens = {}) {
   clearCustomTokenOverrides();
 
   for (const [key, value] of Object.entries(tokens)) {
-    if (!THEME_TOKEN_KEYS.includes(key)) continue;
+    if (!THEME_TOKEN_KEYS.includes(key) || value == null || value === "") continue;
     root.style.setProperty(key, value);
     appliedCustomKeys.push(key);
   }
@@ -52,7 +57,20 @@ export function getStoredThemeId(defaultTheme = "light") {
 }
 
 /**
- * Apply a theme by id. Built-in themes use data-theme; custom themes may inject token overrides.
+ * Apply a theme draft (editor preview) without registering or persisting.
+ */
+export function applyThemeDraft({ extends: base = "light", tokens = {} } = {}) {
+  clearCustomTokenOverrides();
+  const root = getRoot();
+  root.setAttribute("data-theme", base === "dark" ? "dark" : "light");
+  if (tokens && Object.keys(tokens).length > 0) {
+    applyCustomTokens(tokens);
+  }
+  return true;
+}
+
+/**
+ * Apply a theme by id. Built-in themes use data-theme; custom themes use extends + token overrides.
  */
 export function applyTheme(themeId, { persist = true, customTokens = null } = {}) {
   const theme = getTheme(themeId);
@@ -65,7 +83,7 @@ export function applyTheme(themeId, { persist = true, customTokens = null } = {}
   clearCustomTokenOverrides();
 
   const root = getRoot();
-  root.setAttribute("data-theme", themeId);
+  root.setAttribute("data-theme", getThemeBase(theme));
 
   const tokens = customTokens ?? theme.tokens;
   if (tokens && Object.keys(tokens).length > 0) {

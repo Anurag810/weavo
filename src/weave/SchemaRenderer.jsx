@@ -3,17 +3,26 @@ import { renderNode, validateSchema } from "../schema-renderer/renderer.jsx";
 import { Modal } from "../components/ui";
 import { useWeave } from "./WeaveProvider.jsx";
 import { useTheme } from "../theme-system/ThemeProvider.jsx";
-import { isPlaygroundRoute } from "./hash-routing.js";
+import { isPlaygroundRoute, isThemeEditorRoute } from "./hash-routing.js";
 import { PlaygroundPage } from "../playground/index.js";
+import { ThemeEditorPage } from "../theme-editor/index.js";
 
 /**
  * Renders the active schema from the current Weave context.
  */
 export function SchemaRenderer() {
-  const [playground, setPlayground] = useState(() => isPlaygroundRoute());
+  const [toolRoute, setToolRoute] = useState(() => {
+    if (isPlaygroundRoute()) return "playground";
+    if (isThemeEditorRoute()) return "theme-editor";
+    return null;
+  });
 
   useEffect(() => {
-    const sync = () => setPlayground(isPlaygroundRoute());
+    const sync = () => {
+      if (isPlaygroundRoute()) setToolRoute("playground");
+      else if (isThemeEditorRoute()) setToolRoute("theme-editor");
+      else setToolRoute(null);
+    };
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
@@ -64,8 +73,12 @@ export function SchemaRenderer() {
     ]
   );
 
-  if (playground) {
+  if (toolRoute === "playground") {
     return <PlaygroundPage />;
+  }
+
+  if (toolRoute === "theme-editor") {
+    return <ThemeEditorPage />;
   }
 
   if (!activeSchema?.schema) {

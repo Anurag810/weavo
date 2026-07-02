@@ -20,6 +20,94 @@ function nextId() {
   return `n_${Date.now().toString(36)}_${counter}`;
 }
 
+/** Build preset specs for a Table with N columns. */
+function buildTablePreset(columnCount) {
+  const n = Math.max(1, Math.min(12, columnCount));
+  const headerCells = Array.from({ length: n }, (_, i) => ({
+    type: "Table.Cell",
+    text: `Column ${i + 1}`,
+  }));
+  const bodyCells = Array.from({ length: n }, (_, i) => ({
+    type: "Table.Cell",
+    text: `Cell ${i + 1}`,
+    props: { "data-label": `Column ${i + 1}` },
+  }));
+  const footerCells = Array.from({ length: n }, (_, i) => ({
+    type: "Table.Cell",
+    text: `Footer ${i + 1}`,
+    props: { "data-label": `Column ${i + 1}` },
+  }));
+
+  return [
+    { type: "Table.Header", children: headerCells },
+    { type: "Table.Row", children: bodyCells },
+    { type: "Table.Footer", children: footerCells },
+  ];
+}
+
+function getCellTexts(section) {
+  if (!section?.children) return [];
+  return section.children.map((cell) => cell.text ?? "");
+}
+
+function syncSectionCells(section, count, prefix, headerLabels = []) {
+  if (!section) return;
+  if (!Array.isArray(section.children)) section.children = [];
+
+  const cells = section.children;
+  while (cells.length < count) {
+    const i = cells.length;
+    const label = headerLabels[i] ?? `${prefix} ${i + 1}`;
+    const cell = createNode("Table.Cell");
+    cell.text = `${prefix} ${i + 1}`;
+    if (prefix !== "Column") {
+      cell.props = { ...cell.props, "data-label": label };
+    }
+    cells.push(cell);
+  }
+  while (cells.length > count) {
+    cells.pop();
+  }
+
+  if (prefix !== "Column" && headerLabels.length > 0) {
+    cells.forEach((cell, i) => {
+      cell.props = { ...cell.props, "data-label": headerLabels[i] ?? `Column ${i + 1}` };
+    });
+  }
+}
+
+/**
+ * Sync Table.Header, all Table.Row, and Table.Footer to match columnCount.
+ */
+export function syncTableColumns(rootNodes, tableId, columnCount) {
+  const count = Math.max(1, Math.min(12, Number(columnCount) || 1));
+  const next = clone(rootNodes);
+  const table = findNode(next, tableId);
+  if (!table || table.type !== "Table") return rootNodes;
+
+  const header = table.children?.find((child) => child.type === "Table.Header");
+  const rows = table.children?.filter((child) => child.type === "Table.Row") ?? [];
+  const footer = table.children?.find((child) => child.type === "Table.Footer");
+
+  syncSectionCells(header, count, "Column");
+  const labels = getCellTexts(header);
+
+  for (const row of rows) {
+    syncSectionCells(row, count, "Cell", labels);
+  }
+  syncSectionCells(footer, count, "Footer", labels);
+
+  return next;
+}
+
+/**
+ * Build Table.Row cells to match a parent Table's columnCount.
+ */
+export function ensureTableRowCells(rowNode, columnCount, headerLabels = []) {
+  const count = Math.max(1, Math.min(12, Number(columnCount) || 1));
+  syncSectionCells(rowNode, count, "Cell", headerLabels);
+}
+
 /**
  * Component catalog used by the palette and props panel.
  * `fields` drives the editable inputs in PropsPanel.
@@ -267,6 +355,88 @@ export const CATALOG = [
     fields: [],
   },
 
+  // ---- Table ----
+  {
+    type: "Table",
+    label: "Table",
+    group: "Table",
+    isContainer: true,
+    defaultProps: { columnCount: 3 },
+    fields: [
+      { key: "columnCount", label: "Columns", type: "number" },
+      { key: "className", label: "Class name", type: "text" },
+    ],
+    preset: buildTablePreset(3),
+  },
+  {
+    type: "Table.Header",
+    label: "Table · Header",
+    group: "Table",
+    hidden: true,
+    isContainer: true,
+    fields: [{ key: "className", label: "Class name", type: "text" }],
+  },
+  {
+    type: "Table.Row",
+    label: "Table · Row",
+    group: "Table",
+    isContainer: true,
+    fields: [{ key: "className", label: "Class name", type: "text" }],
+  },
+  {
+    type: "Table.Footer",
+    label: "Table · Footer",
+    group: "Table",
+    hidden: true,
+    isContainer: true,
+    fields: [{ key: "className", label: "Class name", type: "text" }],
+  },
+  {
+    type: "Table.Cell",
+    label: "Table · Cell",
+    group: "Table",
+    hidden: true,
+    allowText: true,
+    defaultText: "Cell",
+    fields: [
+      { key: "data-label", label: "Mobile label", type: "text" },
+      { key: "className", label: "Class name", type: "text" },
+    ],
+  },
+
+  // ---- Preview & tools ----
+  {
+    type: "Panel",
+    label: "Panel",
+    group: "Tools",
+    isContainer: true,
+    defaultProps: { title: "Panel title" },
+    fields: [
+      { key: "title", label: "Title", type: "text" },
+      { key: "className", label: "Class name", type: "text" },
+    ],
+  },
+
+  {
+    type: "Field",
+    label: "Field",
+    group: "Tools",
+    isContainer: true,
+    defaultProps: { label: "Label" },
+    fields: [{ key: "label", label: "Label", type: "text" }],
+  },
+  {
+    type: "ColorInput",
+    label: "Color Input",
+    group: "Tools",
+    defaultProps: { label: "Color", value: "#6366f1" },
+    fields: [
+      { key: "label", label: "Label", type: "text" },
+      { key: "value", label: "Value", type: "text" },
+      { key: "placeholder", label: "Placeholder", type: "text" },
+    ],
+  },
+
   // ---- Text ----
   {
     type: "h1",
@@ -410,6 +580,16 @@ export function addNode(rootNodes, type, containerId = ROOT_ID, index = null) {
   } else {
     list.splice(index, 0, node);
   }
+
+  if (type === "Table.Row") {
+    const container = findNode(next, containerId);
+    if (container?.type === "Table") {
+      const columnCount = container.props?.columnCount ?? 3;
+      const header = container.children?.find((child) => child.type === "Table.Header");
+      ensureTableRowCells(node, columnCount, getCellTexts(header));
+    }
+  }
+
   return { nodes: next, newId: node.id };
 }
 
@@ -454,6 +634,10 @@ export function updateNodeProps(rootNodes, nodeId, props) {
     // Drop empty-string props to keep schema clean.
     for (const key of Object.keys(node.props)) {
       if (node.props[key] === "") delete node.props[key];
+    }
+
+    if (node.type === "Table" && "columnCount" in props) {
+      return syncTableColumns(next, nodeId, node.props.columnCount);
     }
   }
   return next;

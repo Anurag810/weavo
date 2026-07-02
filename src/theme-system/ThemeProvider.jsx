@@ -1,11 +1,33 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { applyTheme, initTheme } from "./apply-theme.js";
-import { getAllThemes, isKnownTheme } from "./theme-registry.js";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { applyTheme, applyThemeDraft, initTheme } from "./apply-theme.js";
+import {
+  getAllThemes,
+  getTheme,
+  getThemeBase,
+  isKnownTheme,
+  loadCustomThemesFromStorage,
+  persistCustomThemesToStorage,
+  registerTheme,
+  unregisterTheme,
+} from "./theme-registry.js";
 
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ defaultTheme = "light", children }) {
-  const [themeId, setThemeIdState] = useState(() => initTheme(defaultTheme));
+  const [themeId, setThemeIdState] = useState(() => {
+    loadCustomThemesFromStorage();
+    return initTheme(defaultTheme);
+  });
+  const [themesVersion, setThemesVersion] = useState(0);
+
+  const refreshThemes = useCallback(() => {
+    setThemesVersion((v) => v + 1);
+  }, []);
+
+  useEffect(() => {
+    loadCustomThemesFromStorage();
+    refreshThemes();
+  }, [refreshThemes]);
 
   const setTheme = useCallback((nextThemeId, options = {}) => {
     if (!isKnownTheme(nextThemeId)) {
@@ -19,14 +41,53 @@ export function ThemeProvider({ defaultTheme = "light", children }) {
     return true;
   }, []);
 
+  const previewThemeDraft = useCallback((draft) => {
+    applyThemeDraft({
+      extends: draft?.extends ?? "light",
+      tokens: draft?.tokens ?? {},
+    });
+  }, []);
+
+  const saveTheme = useCallback(
+    (theme) => {
+      const entry = registerTheme(theme);
+      persistCustomThemesToStorage();
+      refreshThemes();
+      applyTheme(entry.id, { persist: true });
+      setThemeIdState(entry.id);
+      return entry;
+    },
+    [refreshThemes]
+  );
+
+  const deleteTheme = useCallback(
+    (id) => {
+      if (!unregisterTheme(id)) return false;
+      persistCustomThemesToStorage();
+      refreshThemes();
+
+      if (themeId === id) {
+        setTheme("light");
+      }
+      return true;
+    },
+    [refreshThemes, setTheme, themeId]
+  );
+
+  const activeTheme = getTheme(themeId);
+
   const value = useMemo(
     () => ({
       themeId,
       setTheme,
+      saveTheme,
+      deleteTheme,
+      previewThemeDraft,
       themes: getAllThemes(),
-      isDark: themeId === "dark",
+      activeTheme,
+      isDark: getThemeBase(activeTheme) === "dark",
     }),
-    [themeId, setTheme]
+    [themeId, setTheme, saveTheme, deleteTheme, previewThemeDraft, themesVersion, activeTheme]
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

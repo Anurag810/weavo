@@ -157,7 +157,7 @@ function PlaygroundInner() {
             </div>
 
             <div className="weavo-pg-right-body">
-              {view === "preview" && <PreviewPanel schema={schema} />}
+              {view === "preview" && <PreviewPanel schema={schema} nodes={nodes} />}
               {view === "json" && <JsonPanel schema={schema} />}
               {view === "props" && <PropsPanel />}
               {view === "data" && <DataSourcePanel />}
