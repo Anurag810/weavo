@@ -1,0 +1,92 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "cards"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Cards"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Compound surfaces with Header, Body, and Footer subcomponents for structured content."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Analytics Overview"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Surface key metrics and actions in a consistent elevated container with hover shadow."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Button",
+                  "props": {
+                    "label": "View Report",
+                    "variant": "primary",
+                    "size": "sm"
+                  }
+                },
+                {
+                  "type": "Button",
+                  "props": {
+                    "label": "Export",
+                    "variant": "default",
+                    "size": "sm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Team Workspace"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Collaborate on schema-driven pages with shared tokens and layout primitives."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Integrations"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Connect Express APIs, Ollama AI, and future theme endpoints from one UI layer."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

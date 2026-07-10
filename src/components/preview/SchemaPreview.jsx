@@ -29,6 +29,7 @@ function isSchemaEmpty(schema) {
 export function SchemaPreview({
   schema: schemaProp,
   schemaRef,
+  schemas = null,
   sandbox = false,
   emptyMessage = "Nothing to preview yet.",
   previewKey = "schema-preview",
@@ -43,9 +44,12 @@ export function SchemaPreview({
   const isSandbox = sandbox === true || sandbox === "true";
 
   const renderContext = useMemo(() => {
-    const base = data != null ? { data } : {};
+    const base = {
+      ...(data != null ? { data } : {}),
+      ...(schemas != null ? { schemas } : {}),
+    };
     return isSandbox ? { ...base, ...SANDBOX_CONTEXT } : base;
-  }, [data, isSandbox]);
+  }, [data, isSandbox, schemas]);
 
   const resetKey = `${previewKey}::${revision ?? schemaRef ?? "inline"}`;
 

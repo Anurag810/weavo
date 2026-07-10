@@ -1,0 +1,227 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "roadmap"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Roadmap"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Transparent, milestone-driven development. Follow along as Weavo grows."
+    },
+    {
+      "type": "div",
+      "props": {
+        "className": "weavo-landing-roadmap"
+      },
+      "children": [
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v0.1 — Foundation"
+            },
+            {
+              "type": "Card.Body",
+              "children": "SCSS theming system and base React components. Theme tokens, Button, Input, Card, and layout primitives."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "success"
+                  },
+                  "children": "Complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v0.2 — Schema Engine"
+            },
+            {
+              "type": "Card.Body",
+              "children": "JSON schema format, recursive renderer, Weave routing, validation, templates, light/dark themes, and event listeners."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "success"
+                  },
+                  "children": "Complete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v0.5 — Playground & Themes"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Drag-and-drop builder with data bindings, live preview, schema save API, and theme editor with export/import."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "primary"
+                  },
+                  "children": "Active"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v1.0 — UI Builder"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Full builder MVP — undo/redo, import/export, child schema refs for JSON shortening."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "primary"
+                  },
+                  "children": "In Progress"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v0.3 — Backend API"
+            },
+            {
+              "type": "Card.Body",
+              "children": "REST API for theme storage and database integration. Schema save/load via weave API is live for the playground."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "warning"
+                  },
+                  "children": "Planned"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "v0.4 — CLI Tool"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Scaffold projects, components, and themes from the terminal."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "warning"
+                  },
+                  "children": "Planned"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "props": {
+            "className": "weavo-landing-roadmap-card"
+          },
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Docs Site"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Documentation site with token reference, component props, and JSON schema spec."
+            },
+            {
+              "type": "Card.Footer",
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "info"
+                  },
+                  "children": "Planned"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

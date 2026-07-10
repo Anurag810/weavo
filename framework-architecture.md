@@ -135,18 +135,34 @@ flowchart TB
 
 **Backward compatibility:** `#/landing` redirects to `#/{defaultWeave}/landing`.
 
-## Child schema and JSON shortening *(future)*
+## Child schema and JSON shortening
 
-Separate from top-level routing. A page schema can **include** another schema by reference (`SchemaRef` / child schema) to shorten JSON — composition, not navigation. The URL stays `#/{weave}/{parentSchema}`; the child is merged at render time from the weave registry. See out-of-scope note below — design TBD.
+A page schema can **include** another schema by reference (`SchemaRef`) — composition, not navigation. The URL stays `#/{weave}/{parentSchema}`; the child is inlined at render time from the weave registry.
+
+**Implemented** in this repo:
+
+- Renderer: [`src/core/renderer/renderer.jsx`](src/core/renderer/renderer.jsx) (`SchemaRef` + cycle/depth guards)
+- Routing guards: children are not page routes (`isChild`); optional `parent` for page-specific fragments
+- Demo: `landing` / `components` parents; shared `shared-topbar` / `shared-footer`; section children under each page
+- Eager load: `GET /api/weavo.weave/:id/resolved` returns all schemas so refs need no extra round-trips
+
+Weave manifest flags:
+
+- `isChild: true` — not a top-level route
+- `parent: "landing"` — optional; page-specific child. **Omit `parent` for shared children** (e.g. `shared-topbar`) reused by multiple pages via `SchemaRef`
+- `fixture: true` — Theme Editor preview target (not Playground)
+
+Example node: `{ "type": "SchemaRef", "props": { "schema": "shared-topbar" } }`
+
+Attachment is declared by **who references** the child (`SchemaRef`), not by requiring a single parent.
 
 ## Near-term implications
 
-1. Build theme editor inside Weavo.
-2. Keep theme save/export portable.
-3. Keep demo schemas in this repo only as examples/showcase.
-4. Treat real apps as separate repos later.
-5. Do not let future child schema / JSON-shortening concerns drive this repo split yet.
-6. When implementing multi-weave routing, follow the `#/{weaveId}/{schemaId}` contract and weave allowlist rules in this doc.
+1. Theme editor + portable `.theme.json` export (done for basic tokens).
+2. Keep demo schemas in this repo as dogfood / showcase.
+3. Treat real product apps as separate repos later (same WeavoApp shape).
+4. Prefer child schemas before persisting large JSONB blobs (Phase 2).
+5. Multi-weave routing uses `#/{weaveId}/{schemaId}` and weave allowlists.
 
 ## Future possibilities
 
@@ -154,12 +170,13 @@ Separate from top-level routing. A page schema can **include** another schema by
 - frontend/backend starter templates
 - shared package or registry model for themes
 - import/export workflow for schemas and themes
-- multi-weave hash routing: `#/{weaveId}/{schemaId}` (see [framework-architecture.md](framework-architecture.md#multi-app-routing-vision))
-- `loadWeave` listener for explicit cross-app navigation
+- Playground UX to extract/attach child schemas
+- Postgres persistence + `weavo migrate` (Phase 2)
+- Lazy load page + its children instead of full weave resolve
 
 ## Out of scope for now
 
 - multi-repo automation
 - package publishing strategy
-- child weave / child schema architecture
-- JSON shortening / schema modularization strategy
+- org / multi-tenant auth
+- child **weaves** (weaves stay top-level apps; only schemas are children)

@@ -1,8 +1,23 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { fetchWeave } from "./fetchWeave.js";
 import { parseHashRoute, setWeaveHash } from "./hash-routing.js";
+import { getDefaultRoutableSchemaId, isChildSchema } from "./types.js";
 
 const WeavoAppContext = createContext(null);
+
+function resolveRoutableSchemaId(weave, schemaId) {
+  if (schemaId && weave.schemas[schemaId]) {
+    const entry = weave.schemas[schemaId];
+    if (isChildSchema(entry)) {
+      if (entry.parent && weave.schemas[entry.parent] && !isChildSchema(weave.schemas[entry.parent])) {
+        return entry.parent;
+      }
+      return getDefaultRoutableSchemaId(weave);
+    }
+    return schemaId;
+  }
+  return getDefaultRoutableSchemaId(weave);
+}
 
 /**
  * Boots a WeavoApp deployment: loads weaves from hash, exposes setActiveWeave.
@@ -54,8 +69,7 @@ export function WeavoAppProvider({ weavoApp, children }) {
     }
 
     const weave = await loadWeaveById(weaveId);
-    const resolvedSchemaId =
-      (schemaId && weave.schemas[schemaId] ? schemaId : null) ?? weave.default;
+    const resolvedSchemaId = resolveRoutableSchemaId(weave, schemaId);
 
     if (!resolvedSchemaId) {
       return;
@@ -74,8 +88,7 @@ export function WeavoAppProvider({ weavoApp, children }) {
       }
 
       const weave = await loadWeaveById(weaveId);
-      const nextSchemaId =
-        (schemaId && weave.schemas[schemaId] ? schemaId : null) ?? weave.default;
+      const nextSchemaId = resolveRoutableSchemaId(weave, schemaId);
 
       if (updateHash && nextSchemaId) {
         setWeaveHash(weaveId, nextSchemaId);

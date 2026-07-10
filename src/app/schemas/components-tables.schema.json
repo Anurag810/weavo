@@ -1,0 +1,117 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "tables"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Tables"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Compound Table with Header, Row, Footer, and Cell — responsive stacked layout on small screens."
+    },
+    {
+      "type": "Table",
+      "props": {
+        "columnCount": 3
+      },
+      "children": [
+        {
+          "type": "Table.Header",
+          "children": [
+            {
+              "type": "Table.Cell",
+              "children": "Component"
+            },
+            {
+              "type": "Table.Cell",
+              "children": "Status"
+            },
+            {
+              "type": "Table.Cell",
+              "children": "Notes"
+            }
+          ]
+        },
+        {
+          "type": "Table.Row",
+          "children": [
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Component"
+              },
+              "children": "Table"
+            },
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Status"
+              },
+              "children": "Done"
+            },
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Notes"
+              },
+              "children": "Playground preset + column sync"
+            }
+          ]
+        },
+        {
+          "type": "Table.Row",
+          "children": [
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Component"
+              },
+              "children": "Panel / Field"
+            },
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Status"
+              },
+              "children": "Done"
+            },
+            {
+              "type": "Table.Cell",
+              "props": {
+                "data-label": "Notes"
+              },
+              "children": "Shared tool + schema components"
+            }
+          ]
+        },
+        {
+          "type": "Table.Footer",
+          "children": [
+            {
+              "type": "Table.Cell",
+              "children": "26 components total"
+            },
+            {
+              "type": "Table.Cell",
+              "children": "Theme-aware"
+            },
+            {
+              "type": "Table.Cell",
+              "children": "JSON-renderable"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

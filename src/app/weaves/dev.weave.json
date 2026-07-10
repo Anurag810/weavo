@@ -7,10 +7,122 @@
       "title": "Landing Page",
       "file": "schemas/landing.schema.json"
     },
+    "shared-topbar": {
+      "title": "Shared Topbar",
+      "file": "schemas/shared-topbar.schema.json",
+      "isChild": true
+    },
+    "shared-footer": {
+      "title": "Shared Footer",
+      "file": "schemas/shared-footer.schema.json",
+      "isChild": true
+    },
+    "landing-hero": {
+      "title": "Landing Hero",
+      "file": "schemas/landing-hero.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-features": {
+      "title": "Landing Features",
+      "file": "schemas/landing-features.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-how": {
+      "title": "Landing How It Works",
+      "file": "schemas/landing-how.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-schema": {
+      "title": "Landing Schema Example",
+      "file": "schemas/landing-schema.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-components": {
+      "title": "Landing Components Showcase",
+      "file": "schemas/landing-components.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-roadmap": {
+      "title": "Landing Roadmap",
+      "file": "schemas/landing-roadmap.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-docs": {
+      "title": "Landing Docs",
+      "file": "schemas/landing-docs.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
+    "landing-faq": {
+      "title": "Landing FAQ",
+      "file": "schemas/landing-faq.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
     "components": {
       "title": "Component Library",
       "file": "schemas/components.schema.json",
       "fixture": true
+    },
+    "components-hero": {
+      "title": "Components Hero",
+      "file": "schemas/components-hero.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-buttons": {
+      "title": "Components Buttons",
+      "file": "schemas/components-buttons.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-inputs": {
+      "title": "Components Inputs",
+      "file": "schemas/components-inputs.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-cards": {
+      "title": "Components Cards",
+      "file": "schemas/components-cards.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-feedback": {
+      "title": "Components Feedback",
+      "file": "schemas/components-feedback.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-navigation": {
+      "title": "Components Navigation",
+      "file": "schemas/components-navigation.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-forms": {
+      "title": "Components Forms",
+      "file": "schemas/components-forms.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-tables": {
+      "title": "Components Tables",
+      "file": "schemas/components-tables.schema.json",
+      "isChild": true,
+      "parent": "components"
+    },
+    "components-overlays": {
+      "title": "Components Overlays",
+      "file": "schemas/components-overlays.schema.json",
+      "isChild": true,
+      "parent": "components"
     },
     "search": {
       "title": "AI Assistant",

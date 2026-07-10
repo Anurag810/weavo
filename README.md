@@ -9,13 +9,13 @@
 
 ## Current Status
 
-Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **WeavoApp** (`src/app/weavo.app.json`) with a `dev` weave that groups `landing`, `components`, and `search` schemas. URLs use `#/{weaveId}/{schemaId}` (e.g. `#/dev/landing`).
+Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **WeavoApp** (`src/app/weavo.app.json`) with a `dev` weave. Pages use `#/{weaveId}/{schemaId}` (e.g. `#/dev/landing`). Large pages are composed from **child schemas** via `SchemaRef` (shared chrome like `shared-topbar` can be reused across pages).
 
 
 | Milestone                    | Progress | Summary                                                                             |
 | ---------------------------- | -------- | ----------------------------------------------------------------------------------- |
 | **v0.1** — SCSS + components | ~98%     | CSS-variable theming, light/dark themes, 26 components, polished SCSS                    |
-| **v0.2** — Schema renderer   | ~95%     | Recursive renderer, Weaves, hash routing, validation, templates, event listeners        |
+| **v0.2** — Schema renderer   | ~98%     | Renderer, Weaves, hash routing, validation, templates, listeners, **SchemaRef / child schemas** |
 | **v0.3** — Backend API       | ~35%     | Express + Ollama; weave/schema save API; theme CRUD and DB not started                  |
 | **v0.4** — CLI               | ~25%     | `dev`, `build`, `setup-requirements` only                                             |
 | **v0.5** — Docs + playground | ~55%     | Drag-and-drop playground, data source panel, theme editor; docs site not started        |
@@ -35,10 +35,11 @@ Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **Weav
 | **Schema registry**        | Done    | Weave manifests under `src/app/weaves/`; preview refs in `src/app/schema-registry.js`                   |
 | **Event listeners**        | Done    | Root + props `listeners`; handlers: `loadSchema`, `loadWeave`, `setTheme`, `openModal`, etc.           |
 | **Schema validation**      | Done    | `validate-schema.js` — structure, types, listeners; runs in `SchemaRenderer` and playground           |
-| **Landing page**           | Done    | `landing.schema.json` — features, roadmap, FAQ, component showcase                                   |
-| **Component library page** | Done    | `components.schema.json` — buttons, cards, tabs, accordion, table, modal, spinners                   |
-| **AI assistant page**      | Done    | `search.schema.json` — chat UI preview page                                                          |
-| **Dev console events**     | Planned | `weavo.on` / debug logging — deferred                                                                |
+| **Landing page**           | Done    | Thin parent + child sections (`landing-hero`, `landing-faq`, …); shared topbar/footer     |
+| **Component library page** | Done    | Thin parent + section children; `fixture: true` for Theme Editor preview                  |
+| **Child schemas**          | Done    | `SchemaRef` composition; `isChild` / optional `parent`; shared children (`shared-topbar`) |
+| **AI assistant page**      | Done    | `search.schema.json` — chat UI preview page (still monolithic; split optional)            |
+| **Dev console events**     | Planned | `weavo.on` / debug logging — deferred                                                     |
 
 
 ### Active routes
@@ -222,6 +223,17 @@ For weave vs schema responsibilities, app isolation, and `#/{weaveId}/{schemaId}
   "default": "landing",
   "schemas": {
     "landing": { "title": "Landing Page", "file": "schemas/landing.schema.json" },
+    "shared-topbar": {
+      "title": "Shared Topbar",
+      "file": "schemas/shared-topbar.schema.json",
+      "isChild": true
+    },
+    "landing-faq": {
+      "title": "Landing FAQ",
+      "file": "schemas/landing-faq.schema.json",
+      "isChild": true,
+      "parent": "landing"
+    },
     "components": {
       "title": "Component Library",
       "file": "schemas/components.schema.json",
@@ -232,9 +244,44 @@ For weave vs schema responsibilities, app isolation, and `#/{weaveId}/{schemaId}
 }
 ```
 
-`fixture: true` marks a schema for tool previews (theme editor) while still allowing it as a normal page.
+| Flag | Meaning |
+| ---- | ------- |
+| `default` | Home page schema id (must **not** be a child) |
+| `isChild: true` | Fragment only — not a hash route; inlined via `SchemaRef` |
+| `parent` | Optional owning page id; **omit** for shared children reused by multiple pages |
+| `fixture: true` | Theme Editor live-preview target (`#/theme-editor`), not Playground |
 
 Register new schema files in the weave manifest (or save via Playground API).
+
+### Child schemas (`SchemaRef`)
+
+Composition, **not** navigation. URL stays on the parent page (e.g. `#/dev/landing`).
+
+Parent shell example:
+
+```json
+{
+  "type": "Page",
+  "children": [
+    {
+      "type": "Main",
+      "children": [
+        { "type": "SchemaRef", "props": { "schema": "shared-topbar" } },
+        { "type": "SchemaRef", "props": { "schema": "landing-hero" } },
+        { "type": "SchemaRef", "props": { "schema": "shared-footer" } }
+      ]
+    }
+  ]
+}
+```
+
+Runtime notes:
+
+- Resolved weave loads **all** schemas in one `GET .../resolved` call; `SchemaRef` is an in-memory lookup
+- Renderer resolves `SchemaRef` in [`src/core/renderer/renderer.jsx`](src/core/renderer/renderer.jsx) with cycle + max-depth guards
+- Hash / `setActiveSchema` refuse children (redirect to `parent` or weave default)
+- Shared chrome today: `shared-topbar`, `shared-footer` (used by both `landing` and `components`)
+- Playground child-schema UX is deferred (after Phase 2 persistence)
 
 ### Switching schemas
 
@@ -298,7 +345,7 @@ Register new schema files in the weave manifest (or save via Playground API).
 
 | Field       | Description                                                                |
 | ----------- | -------------------------------------------------------------------------- |
-| `type`      | Component name from `ComponentMap`, or an HTML tag (`"div"`, `"h1"`, etc.) |
+| `type`      | Component name from `ComponentMap`, HTML tag, or `SchemaRef`               |
 | `props`     | Passed to the component; `listeners` inside props bind event handlers      |
 | `listeners` | Optional at node root or inside `props` — binds event handlers             |
 | `styles`    | Applied as inline `style` on the rendered element                          |
@@ -319,7 +366,7 @@ const { valid, errors, warnings } = validateSchema(schema);
 | Layer | What is checked |
 | ----- | --------------- |
 | Structure | Root/node shape; `props`, `styles`, `listeners` are plain objects |
-| Types | `ComponentMap` keys or supported HTML tags (`div`, `h1`, `p`, …) |
+| Types | `ComponentMap` keys, supported HTML tags, or `SchemaRef` |
 | Listeners | Known events (`onClick`, `onChange`, …); handler registered in `listeners.js` |
 | Children | String, single object, array, or omitted (matches renderer) |
 | Warnings | Soft hints (e.g. root not `Page`) — do not block render |
@@ -333,16 +380,20 @@ Located in `src/app/`:
 | ---- | ---- |
 | `weavo.app.json` | App boot config — lists weaves |
 | `weaves/*.weave.json` | Weave manifest — schema registry per workspace |
-| `schemas/*.schema.json` | Page UI trees (saved from Playground or bundled samples) |
+| `schemas/*.schema.json` | Page parents, child fragments, and shared chrome |
 
 
-| File                     | Purpose                                                  |
-| ------------------------ | -------------------------------------------------------- |
-| `weaves/dev.weave.json`  | **Active** — weave manifest for the `dev` workspace      |
-| `schemas/landing.schema.json`    | Product landing page (default route)             |
-| `schemas/components.schema.json` | Component library showcase (+ theme editor fixture) |
-| `schemas/search.schema.json`     | AI assistant interface                           |
-| `schemas/schema.wv`              | Custom DSL sample for future Rust/WASM parser    |
+| File / pattern | Purpose |
+| -------------- | ------- |
+| `weaves/dev.weave.json` | Active weave manifest (`default: landing`) |
+| `schemas/landing.schema.json` | Landing **parent** (SchemaRefs only) |
+| `schemas/landing-*.schema.json` | Landing section children (`parent: "landing"`) |
+| `schemas/components.schema.json` | Components **parent** + Theme Editor `fixture` |
+| `schemas/components-*.schema.json` | Components section children |
+| `schemas/shared-topbar.schema.json` | Shared chrome child (no `parent`) |
+| `schemas/shared-footer.schema.json` | Shared chrome child (no `parent`) |
+| `schemas/search.schema.json` | AI assistant page (monolithic for now) |
+| `schemas/schema.wv` | Custom DSL sample for future Rust/WASM parser |
 
 
 ### Event listeners
@@ -369,7 +420,7 @@ See also [playground.md](playground.md) for palette catalog details.
 
 ## Theme Editor
 
-Open at [`#/theme-editor`](http://localhost:5173/#/theme-editor). Edit custom themes (id, name, extends light/dark, key color tokens), preview live against `components.schema.json`, and save to `localStorage` or export/import `.theme.json`.
+Open at [`#/theme-editor`](http://localhost:5173/#/theme-editor). Edit custom themes (id, name, extends light/dark, key color tokens), preview live against the weave schema marked `fixture: true` (`components`, including its `SchemaRef` children via `weave.schemas`), and save to `localStorage` or export/import `.theme.json`.
 
 | Feature | Status |
 | ------- | ------ |
@@ -620,7 +671,9 @@ Express server at `src/server.js` (port 3000).
 - [x] WeavoApp boot (`weavo.app.json` + `#/{weaveId}/{schemaId}`)
 - [x] `loadWeave` listener for cross-weave navigation
 - [x] Folder layout: `src/app/`, `src/core/`, `src/runtime/`, `src/tools/`
+- [x] Child schemas (`SchemaRef`, `isChild`, optional `parent`, shared chrome)
 - [ ] Import / export files, undo/redo
+- [ ] Playground UX for creating/attaching child schemas
 
 ### Miscellaneous
 
@@ -641,15 +694,16 @@ Express server at `src/server.js` (port 3000).
 2. **Rust compiler** — `Cargo.toml` exists but no `.rs` source files yet
 3. **Tests** — only a manual AI smoke test
 4. **Two-way binding** — `model: "chat.input"` not wired; templates are read-only
-5. **Playground polish** — no undo/redo, file import/export, or live weave refresh after save
-6. **Multi-weave routing** — target `#/{weaveId}/{schemaId}` documented in [framework-architecture.md](framework-architecture.md)
+5. **Playground polish** — no undo/redo, file import/export, live weave refresh after save, or child-schema authoring UX
+6. **Persistence (Phase 2)** — PostgreSQL + JSONB, audit columns, `weavo migrate` (planned; child schemas first so rows stay small)
 
 **Suggested next work:**
 
-1. Live weave refresh after Playground save
-2. Undo/redo and node duplication in the builder
-3. Advanced theme editor + weave-level theme reference
-4. Child schema / `SchemaRef` for JSON shortening (future)
+1. Commit child-schema work; smoke-test `#/dev/landing`, `#/dev/components`, `#/theme-editor`
+2. Phase 2 persistence (store adapter → Postgres → migrate CLI)
+3. Live weave refresh after Playground save
+4. Playground UX for creating/attaching child schemas (after Phase 2)
+5. Optional: split `search.schema.json` the same way as landing/components
 
 ---
 

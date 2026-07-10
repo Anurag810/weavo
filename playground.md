@@ -24,7 +24,9 @@ Open `http://localhost:5173/#/playground`.
 2. Click a node to select it, then edit it under the **Properties** tab (right).
 3. Watch the **Preview** tab render live; inspect the generated schema under the **JSON** tab.
 4. Enter a `schema-id` and title in the toolbar, then **Save**.
-5. Reload and open `#/{schema-id}` to view the saved page.
+5. Reload and open `#/dev/{schema-id}` to view the saved page (must be a non-child page schema).
+
+> **Note:** Child schemas (`isChild` / `SchemaRef`) are supported at runtime for composed pages, but the Playground does not yet have UX to create or attach children. That comes after Phase 2 persistence. See [README — Child schemas](README.md#child-schemas-schemaref) and [framework-architecture.md](framework-architecture.md).
 
 ---
 

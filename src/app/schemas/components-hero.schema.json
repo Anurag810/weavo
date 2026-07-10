@@ -1,0 +1,126 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-hero-block",
+    "direction": "column"
+  },
+  "children": [
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-hero",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Badge",
+          "props": {
+            "variant": "primary"
+          },
+          "children": "26 Components · Schema-Ready"
+        },
+        {
+          "type": "h1",
+          "props": {
+            "className": "weavo-landing-title"
+          },
+          "children": "Production-ready UI building blocks"
+        },
+        {
+          "type": "p",
+          "props": {
+            "className": "weavo-landing-subtitle"
+          },
+          "children": "Every component is token-driven, theme-aware, and renderable from JSON — ship consistent interfaces without rewriting markup."
+        },
+        {
+          "type": "Section",
+          "props": {
+            "className": "weavo-landing-open-source",
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "success"
+              },
+              "children": "Light / Dark"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "info"
+              },
+              "children": "Compound Components"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "warning"
+              },
+              "children": "Event Listeners"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-stats",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "26"
+            },
+            {
+              "type": "span",
+              "children": "UI Components"
+            }
+          ]
+        },
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "8"
+            },
+            {
+              "type": "span",
+              "children": "Layouts"
+            }
+          ]
+        },
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "Table"
+            },
+            {
+              "type": "span",
+              "children": "Compound Grid"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

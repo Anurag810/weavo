@@ -14,3 +14,4 @@ export {
 export { resolveWeave } from "./resolveWeave.js";
 export { fetchWeavoApp } from "./fetchWeavoApp.js";
 export { fetchWeave, fetchWeaveManifest, fetchSchema, saveSchema } from "./fetchWeave.js";
+export { isChildSchema, getDefaultRoutableSchemaId } from "./types.js";

@@ -1,11 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getSchemaIdFromHash, parseHashRoute, setWeaveHash } from "./hash-routing.js";
+import { isChildSchema, getDefaultRoutableSchemaId } from "./types.js";
 
 const WeaveContext = createContext(null);
 
 export function WeaveProvider({ weave, weavoApp = null, children }) {
   const [activeSchemaId, setActiveSchemaIdState] = useState(() => {
-    return getSchemaIdFromHash(weave, weavoApp) ?? weave.default;
+    return getSchemaIdFromHash(weave, weavoApp) ?? getDefaultRoutableSchemaId(weave);
   });
 
   const [modal, setModal] = useState(null);
@@ -14,15 +15,28 @@ export function WeaveProvider({ weave, weavoApp = null, children }) {
 
   const setActiveSchema = useCallback(
     (schemaId, { updateHash = true } = {}) => {
-      if (!weave.schemas[schemaId]) {
+      let entry = weave.schemas[schemaId];
+      if (!entry) {
         console.warn(`[Weavo] Unknown schema id: "${schemaId}"`);
         return false;
       }
 
-      setActiveSchemaIdState(schemaId);
+      let targetId = schemaId;
+      if (isChildSchema(entry)) {
+        console.warn(
+          `[Weavo] "${schemaId}" is a child schema; navigating to parent "${entry.parent}"`
+        );
+        targetId = entry.parent;
+        entry = targetId ? weave.schemas[targetId] : null;
+        if (!entry || isChildSchema(entry)) {
+          return false;
+        }
+      }
+
+      setActiveSchemaIdState(targetId);
 
       if (updateHash) {
-        setWeaveHash(weave.id, schemaId);
+        setWeaveHash(weave.id, targetId);
       }
 
       return true;
@@ -82,7 +96,7 @@ export function WeaveProvider({ weave, weavoApp = null, children }) {
   }, [weave, weavoApp]);
 
   useEffect(() => {
-    const id = getSchemaIdFromHash(weave, weavoApp) ?? weave.default ?? null;
+    const id = getSchemaIdFromHash(weave, weavoApp) ?? getDefaultRoutableSchemaId(weave);
     if (id) {
       setActiveSchemaIdState(id);
     }

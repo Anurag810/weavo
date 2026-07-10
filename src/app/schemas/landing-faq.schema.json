@@ -1,0 +1,91 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Frequently Asked Questions"
+    },
+    {
+      "type": "Accordion",
+      "props": {
+        "allowMultiple": true,
+        "defaultIndex": [
+          0
+        ]
+      },
+      "children": [
+        {
+          "type": "Accordion.Item",
+          "children": [
+            {
+              "type": "Accordion.Header",
+              "children": "What makes Weavo different from other UI libraries?"
+            },
+            {
+              "type": "Accordion.Panel",
+              "children": "Weavo combines a SCSS token system, React components, and a JSON schema renderer in one framework — enabling cross-platform UI from a single schema definition."
+            }
+          ]
+        },
+        {
+          "type": "Accordion.Item",
+          "children": [
+            {
+              "type": "Accordion.Header",
+              "children": "Can I use Weavo without the schema renderer?"
+            },
+            {
+              "type": "Accordion.Panel",
+              "children": "Yes. Import components directly from src/components and use the SCSS theme system standalone. The schema renderer is optional but unlocks cross-platform workflows."
+            }
+          ]
+        },
+        {
+          "type": "Accordion.Item",
+          "children": [
+            {
+              "type": "Accordion.Header",
+              "children": "What platforms are supported?"
+            },
+            {
+              "type": "Accordion.Panel",
+              "children": "Web (React) is fully supported today. iOS and Android export targets are planned — the src/targets/ directory holds placeholder logic for future platform adapters."
+            }
+          ]
+        },
+        {
+          "type": "Accordion.Item",
+          "children": [
+            {
+              "type": "Accordion.Header",
+              "children": "How do I create a custom theme?"
+            },
+            {
+              "type": "Accordion.Panel",
+              "children": "Open #/theme-editor from the navbar. Pick a base (light or dark), adjust key tokens, preview live, then save locally or export a .theme.json file to reuse in other projects."
+            }
+          ]
+        },
+        {
+          "type": "Accordion.Item",
+          "children": [
+            {
+              "type": "Accordion.Header",
+              "children": "Is Weavo open source?"
+            },
+            {
+              "type": "Accordion.Panel",
+              "children": "Yes. Weavo is released under the GPL-3.0 License. Contributions, issues, and pull requests are welcome on GitHub."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "Footer",
+  "props": {
+    "className": "weavo-landing-footer"
+  },
+  "children": [
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-footer-links",
+        "direction": "row"
+      },
+      "children": [
+        { "type": "a", "props": { "href": "#/dev/landing" }, "children": "Landing" },
+        { "type": "a", "props": { "href": "#/dev/components" }, "children": "Components" },
+        { "type": "a", "props": { "href": "#/playground" }, "children": "Playground" },
+        { "type": "a", "props": { "href": "#/theme-editor" }, "children": "Theme Editor" },
+        {
+          "type": "a",
+          "props": { "href": "https://github.com/Anurag810/weavo" },
+          "children": "GitHub"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": "© 2026 Weavo — Dynamic SCSS + React + JSON Schema Framework"
+    },
+    {
+      "type": "p",
+      "props": {
+        "style": {
+          "fontSize": "var(--font-xs)",
+          "color": "var(--color-text-muted)"
+        }
+      },
+      "children": "Released under the GPL-3.0 License · Built with schema-driven design"
+    }
+  ]
+}

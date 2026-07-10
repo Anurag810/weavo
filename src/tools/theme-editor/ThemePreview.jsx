@@ -17,6 +17,7 @@ export function ThemePreview() {
   return (
     <SchemaPreview
       schema={fixtureSchema}
+      schemas={weave?.schemas}
       sandbox
       previewKey="theme-preview"
       className="weavo-te-preview-surface"

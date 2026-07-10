@@ -77,6 +77,18 @@ function walkNode(node, path, errors, warnings) {
     return;
   }
 
+  // SchemaRef is resolved at render time from the weave registry — not a ComponentMap entry.
+  if (type === "SchemaRef") {
+    if (props !== undefined && !isPlainObject(props)) {
+      pushError(errors, `${path}.props`, "INVALID_PROPS", "props must be a plain object");
+    }
+    const refId = isPlainObject(props) ? props.schema ?? props.schemaId ?? props.ref : null;
+    if (!refId || typeof refId !== "string") {
+      pushError(errors, `${path}.props.schema`, "MISSING_SCHEMA_REF", "SchemaRef requires props.schema");
+    }
+    return;
+  }
+
   if (!isKnownType(type)) {
     pushError(
       errors,

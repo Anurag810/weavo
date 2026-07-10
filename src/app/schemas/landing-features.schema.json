@@ -1,0 +1,96 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "features"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Why Weavo?"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "A full-stack UI framework that separates structure, style, and platform — so your team ships faster without rewriting interfaces."
+    },
+    {
+      "type": "div",
+      "props": {
+        "className": "weavo-landing-features"
+      },
+      "children": [
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Dynamic SCSS Theming"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Theme tokens via CSS variables — no hardcoded colors. Inject custom tokens at runtime for full brand control across every component."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "React Component Library"
+            },
+            {
+              "type": "Card.Body",
+              "children": "26 layout and UI components including Table, RadioGroup, and tool primitives (Panel, Field, ColorInput). Variants, sizes, and token-based theming."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "JSON Schema Renderer"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Define UIs as JSON with type, props, styles, and children. The renderer maps schemas to React components recursively."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Playground & Theme Editor"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Visual schema builder at #/playground with live preview, JSON editor, data-source bindings, and save-to-disk. Theme editor at #/theme-editor for custom .theme.json artifacts."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Cross-Platform Export"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Serialize DOM structure to JSON and export to web, iOS, and Android — one schema, multiple targets."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

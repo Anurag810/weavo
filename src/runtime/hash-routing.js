@@ -68,8 +68,11 @@ export function isThemeEditorRoute(hash = window.location.hash) {
   return route.type === "tool" && route.tool === THEME_EDITOR_ROUTE;
 }
 
+import { isChildSchema, getDefaultRoutableSchemaId } from "./types.js";
+
 /**
  * Resolve active schema id for a weave from the current hash.
+ * Child schemas are not routable — fall back to their parent or weave default.
  * @param {import('./types.js').ResolvedWeave | null} weave
  * @param {WeavoAppManifest | null} [weavoApp]
  * @param {string} [hash]
@@ -84,6 +87,14 @@ export function getSchemaIdFromHash(weave, weavoApp = null, hash = window.locati
   }
 
   if (route.schemaId && weave.schemas[route.schemaId]) {
+    const entry = weave.schemas[route.schemaId];
+    if (isChildSchema(entry)) {
+      const parentId = entry.parent;
+      if (parentId && weave.schemas[parentId] && !isChildSchema(weave.schemas[parentId])) {
+        return parentId;
+      }
+      return getDefaultRoutableSchemaId(weave);
+    }
     return route.schemaId;
   }
 

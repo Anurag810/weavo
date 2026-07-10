@@ -104,11 +104,16 @@ export async function getResolvedWeave(weaveId) {
       title: entry.title ?? id,
       file: entry.file,
       fixture: entry.fixture === true,
+      isChild: entry.isChild === true,
+      parent: entry.parent ?? null,
       schema: await getSchemaByFilename(entry.file),
     };
   }
 
-  const defaultId = manifest.default ?? Object.keys(schemas).find((id) => !schemas[id].fixture) ?? null;
+  const defaultId =
+    manifest.default && schemas[manifest.default] && !schemas[manifest.default].isChild
+      ? manifest.default
+      : Object.keys(schemas).find((id) => !schemas[id].isChild) ?? null;
 
   if (defaultId && !schemas[defaultId]) {
     throw new Error(`[Weavo] Default schema "${defaultId}" not found in weave "${manifest.id}"`);
