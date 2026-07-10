@@ -17,9 +17,9 @@
               "type": "Navbar",
               "props": {
                 "items": [
-                  { "label": "Landing", "href": "#/landing" },
-                  { "label": "Components", "href": "#/components" },
-                  { "label": "AI Assistant", "href": "#/search" }
+                  { "label": "Landing", "href": "#/dev/landing" },
+                  { "label": "Components", "href": "#/dev/components" },
+                  { "label": "AI Assistant", "href": "#/dev/search" }
                 ],
                 "activeIndex": 2
               }
@@ -221,8 +221,8 @@
               "type": "Section",
               "props": { "className": "weavo-landing-footer-links", "direction": "row" },
               "children": [
-                { "type": "a", "props": { "href": "#/landing" }, "children": "Landing" },
-                { "type": "a", "props": { "href": "#/components" }, "children": "Components" },
+                { "type": "a", "props": { "href": "#/dev/landing" }, "children": "Landing" },
+                { "type": "a", "props": { "href": "#/dev/components" }, "children": "Components" },
                 { "type": "a", "props": { "href": "https://github.com/Anurag810/weavo" }, "children": "GitHub" }
               ]
             },

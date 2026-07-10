@@ -79,7 +79,29 @@ const listeners = {
       return;
     }
 
-    window.location.hash = `#/${schemaId}`;
+    console.warn("[Weavo] loadSchema requires setActiveSchema in schema context");
+  },
+
+  /** Switch to another weave (and optional schema) within this WeavoApp. */
+  loadWeave(_event, payload = {}, context = {}) {
+    const weaveId = payload.weave ?? payload.weaveId;
+    const schemaId = payload.schema ?? payload.schemaId ?? payload.to;
+
+    if (!weaveId) {
+      console.warn("[Weavo] loadWeave requires weave or weaveId");
+      return;
+    }
+
+    if (typeof context.setActiveWeave === "function") {
+      context.setActiveWeave(weaveId, schemaId);
+      return;
+    }
+
+    if (schemaId) {
+      window.location.hash = `#/${weaveId}/${schemaId}`;
+    } else {
+      window.location.hash = `#/${weaveId}`;
+    }
   },
 
   external(_event, payload = {}) {

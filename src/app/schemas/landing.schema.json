@@ -18,8 +18,9 @@
               "props": {
                 "items": [
                   { "label": "Features", "href": "#features" },
-                  { "label": "Components", "href": "#/components" },
-                  { "label": "AI Assistant", "href": "#/search" },
+                  { "label": "Components", "href": "#/dev/components" },
+                  { "label": "Playground", "href": "#/playground" },
+                  { "label": "Themes", "href": "#/theme-editor" },
                   { "label": "Roadmap", "href": "#roadmap" },
                   { "label": "GitHub", "href": "https://github.com/Anurag810/weavo" }
                 ],
@@ -116,11 +117,22 @@
                 {
                   "type": "Button",
                   "props": {
-                    "label": "Open AI Assistant",
+                    "label": "Open Playground",
                     "variant": "secondary",
                     "size": "lg",
                     "listeners": {
-                      "onClick": { "handler": "loadSchema", "schema": "search" }
+                      "onClick": { "handler": "navigate", "to": "#/playground" }
+                    }
+                  }
+                },
+                {
+                  "type": "Button",
+                  "props": {
+                    "label": "Theme Editor",
+                    "variant": "default",
+                    "size": "lg",
+                    "listeners": {
+                      "onClick": { "handler": "navigate", "to": "#/theme-editor" }
                     }
                   }
                 },
@@ -131,7 +143,7 @@
                     "variant": "default",
                     "size": "lg",
                     "listeners": {
-                      "onClick": { "handler": "alert", "message": "Docs site coming in v0.5!" }
+                      "onClick": { "handler": "alert", "message": "Docs site coming soon — see README.md on GitHub for now." }
                     }
                   }
                 }
@@ -141,9 +153,9 @@
               "type": "Section",
               "props": { "className": "weavo-landing-open-source", "direction": "row" },
               "children": [
-                { "type": "Badge", "props": { "variant": "success" }, "children": "React 19" },
-                { "type": "Badge", "props": { "variant": "info" }, "children": "Theme Switching" },
-                { "type": "Badge", "props": { "variant": "warning" }, "children": "v0.2 In Progress" },
+                { "type": "Badge", "props": { "variant": "success" }, "children": "Playground Live" },
+                { "type": "Badge", "props": { "variant": "info" }, "children": "Theme Editor" },
+                { "type": "Badge", "props": { "variant": "warning" }, "children": "26 Components" },
                 {
                   "type": "Tooltip",
                   "props": { "content": "JSON → React renderer is live" },
@@ -163,7 +175,7 @@
               "type": "div",
               "props": { "className": "weavo-landing-stat" },
               "children": [
-                { "type": "strong", "children": "21" },
+                { "type": "strong", "children": "26" },
                 { "type": "span", "children": "Components" }
               ]
             },
@@ -171,8 +183,8 @@
               "type": "div",
               "props": { "className": "weavo-landing-stat" },
               "children": [
-                { "type": "strong", "children": "3" },
-                { "type": "span", "children": "Core Modules" }
+                { "type": "strong", "children": "2" },
+                { "type": "span", "children": "Builder Tools" }
               ]
             },
             {
@@ -180,7 +192,7 @@
               "props": { "className": "weavo-landing-stat" },
               "children": [
                 { "type": "strong", "children": "3" },
-                { "type": "span", "children": "Active Schemas" }
+                { "type": "span", "children": "Demo Schemas" }
               ]
             },
             {
@@ -227,7 +239,7 @@
                     { "type": "Card.Header", "children": "React Component Library" },
                     {
                       "type": "Card.Body",
-                      "children": "21 layout and UI components built with React and SCSS. Variants, sizes, and token-based theming for production applications."
+                      "children": "26 layout and UI components including Table, RadioGroup, and tool primitives (Panel, Field, ColorInput). Variants, sizes, and token-based theming."
                     }
                   ]
                 },
@@ -238,6 +250,16 @@
                     {
                       "type": "Card.Body",
                       "children": "Define UIs as JSON with type, props, styles, and children. The renderer maps schemas to React components recursively."
+                    }
+                  ]
+                },
+                {
+                  "type": "Card",
+                  "children": [
+                    { "type": "Card.Header", "children": "Playground & Theme Editor" },
+                    {
+                      "type": "Card.Body",
+                      "children": "Visual schema builder at #/playground with live preview, JSON editor, data-source bindings, and save-to-disk. Theme editor at #/theme-editor for custom .theme.json artifacts."
                     }
                   ]
                 },
@@ -383,16 +405,24 @@
                       "type": "Section",
                       "props": { "direction": "column" },
                       "children": [
-                        "v0.2 progress — 80%",
-                        { "type": "ProgressBar", "props": { "value": 80, "size": "md", "variant": "primary", "speed": "fast" } }
+                        "Playground — drag-and-drop builder",
+                        { "type": "ProgressBar", "props": { "value": 55, "size": "md", "variant": "primary", "speed": "fast" } }
                       ]
                     },
                     {
                       "type": "Section",
                       "props": { "direction": "column" },
                       "children": [
-                        "Schema engine — multi-weave routing",
-                        { "type": "ProgressBar", "props": { "value": 80, "size": "md", "variant": "success", "speed": "slow" } }
+                        "Theme editor — custom tokens",
+                        { "type": "ProgressBar", "props": { "value": 60, "size": "md", "variant": "success", "speed": "slow" } }
+                      ]
+                    },
+                    {
+                      "type": "Section",
+                      "props": { "direction": "column" },
+                      "children": [
+                        "Schema engine — validation & weaves",
+                        { "type": "ProgressBar", "props": { "value": 95, "size": "md", "variant": "success", "speed": "slow" } }
                       ]
                     }
                   ]
@@ -433,7 +463,16 @@
                   "props": { "className": "weavo-landing-roadmap-card" },
                   "children": [
                     { "type": "Card.Header", "children": "v0.2 — Schema Engine" },
-                    { "type": "Card.Body", "children": "JSON schema format, recursive renderer, Weave routing, light/dark theme switching, and event listeners." },
+                    { "type": "Card.Body", "children": "JSON schema format, recursive renderer, Weave routing, validation, templates, light/dark themes, and event listeners." },
+                    { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "success" }, "children": "Complete" }] }
+                  ]
+                },
+                {
+                  "type": "Card",
+                  "props": { "className": "weavo-landing-roadmap-card" },
+                  "children": [
+                    { "type": "Card.Header", "children": "v0.5 — Playground & Themes" },
+                    { "type": "Card.Body", "children": "Drag-and-drop builder with data bindings, live preview, schema save API, and theme editor with export/import." },
                     { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "primary" }, "children": "Active" }] }
                   ]
                 },
@@ -441,8 +480,17 @@
                   "type": "Card",
                   "props": { "className": "weavo-landing-roadmap-card" },
                   "children": [
+                    { "type": "Card.Header", "children": "v1.0 — UI Builder" },
+                    { "type": "Card.Body", "children": "Full builder MVP — undo/redo, import/export, child schema refs for JSON shortening." },
+                    { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "primary" }, "children": "In Progress" }] }
+                  ]
+                },
+                {
+                  "type": "Card",
+                  "props": { "className": "weavo-landing-roadmap-card" },
+                  "children": [
                     { "type": "Card.Header", "children": "v0.3 — Backend API" },
-                    { "type": "Card.Body", "children": "REST API for schema and theme storage. FastAPI or Express with MongoDB/PostgreSQL." },
+                    { "type": "Card.Body", "children": "REST API for theme storage and database integration. Schema save/load via weave API is live for the playground." },
                     { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "warning" }, "children": "Planned" }] }
                   ]
                 },
@@ -459,17 +507,8 @@
                   "type": "Card",
                   "props": { "className": "weavo-landing-roadmap-card" },
                   "children": [
-                    { "type": "Card.Header", "children": "v0.5 — Docs & Playground" },
-                    { "type": "Card.Body", "children": "Documentation site with live editor and schema preview." },
-                    { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "info" }, "children": "Planned" }] }
-                  ]
-                },
-                {
-                  "type": "Card",
-                  "props": { "className": "weavo-landing-roadmap-card" },
-                  "children": [
-                    { "type": "Card.Header", "children": "v1.0 — UI Builder" },
-                    { "type": "Card.Body", "children": "Drag-and-drop builder with live preview and JSON export." },
+                    { "type": "Card.Header", "children": "Docs Site" },
+                    { "type": "Card.Body", "children": "Documentation site with token reference, component props, and JSON schema spec." },
                     { "type": "Card.Footer", "children": [{ "type": "Badge", "props": { "variant": "info" }, "children": "Planned" }] }
                   ]
                 }
@@ -553,6 +592,16 @@
                 {
                   "type": "Accordion.Item",
                   "children": [
+                    { "type": "Accordion.Header", "children": "How do I create a custom theme?" },
+                    {
+                      "type": "Accordion.Panel",
+                      "children": "Open #/theme-editor from the navbar. Pick a base (light or dark), adjust key tokens, preview live, then save locally or export a .theme.json file to reuse in other projects."
+                    }
+                  ]
+                },
+                {
+                  "type": "Accordion.Item",
+                  "children": [
                     { "type": "Accordion.Header", "children": "Is Weavo open source?" },
                     {
                       "type": "Accordion.Panel",
@@ -573,7 +622,8 @@
               "props": { "className": "weavo-landing-footer-links", "direction": "row" },
               "children": [
                 { "type": "a", "props": { "href": "#features" }, "children": "Features" },
-                { "type": "a", "props": { "href": "#components" }, "children": "Components" },
+                { "type": "a", "props": { "href": "#/playground" }, "children": "Playground" },
+                { "type": "a", "props": { "href": "#/theme-editor" }, "children": "Theme Editor" },
                 { "type": "a", "props": { "href": "#roadmap" }, "children": "Roadmap" },
                 { "type": "a", "props": { "href": "#docs" }, "children": "Documentation" },
                 { "type": "a", "props": { "href": "https://github.com/Anurag810/weavo" }, "children": "GitHub" }

@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { renderNode } from "../../schema-renderer/renderer.jsx";
-import { resolveSchemaRef } from "../../schema-renderer/schema-registry.js";
+import { renderNode } from "../../core/renderer/renderer.jsx";
+import { resolveSchemaRef } from "../../app/schema-registry.js";
 import { PreviewBoundary } from "./PreviewBoundary.jsx";
 import {
   PreviewRenderContext,

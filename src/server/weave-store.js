@@ -4,36 +4,59 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-/** Directory containing weave manifests and schema JSON files. */
-export const SCHEMAS_DIR = path.join(__dirname, "../builder/mock-schemas");
+/** Monorepo app root: boot config, weave manifests, and page schemas. */
+export const APP_DIR = path.join(__dirname, "../app");
 
-/** Weave manifest filenames to load at startup. */
-const MANIFEST_FILES = ["app.weave.json"];
+const WEAVO_APP_FILE = "weavo.app.json";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
 
+/** @deprecated Use APP_DIR */
+export const SCHEMAS_DIR = APP_DIR;
+
+let cachedWeavoApp = null;
 let cachedWeaves = null;
 
 async function readJson(relativePath) {
-  const filePath = path.join(SCHEMAS_DIR, relativePath);
+  const filePath = path.join(APP_DIR, relativePath);
   const raw = await readFile(filePath, "utf-8");
   return JSON.parse(raw);
 }
 
 async function writeJson(relativePath, data) {
-  const filePath = path.join(SCHEMAS_DIR, relativePath);
+  const filePath = path.join(APP_DIR, relativePath);
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf-8");
 }
 
-/** Find the manifest filename whose `id` matches the given weave id. */
-async function getManifestFile(weaveId) {
-  for (const file of MANIFEST_FILES) {
-    const manifest = await readJson(file);
-    if (manifest.id === weaveId) {
-      return { file, manifest };
-    }
+function normalizeSchemaPath(filename) {
+  if (!filename) return null;
+  if (filename.startsWith("schemas/")) return filename;
+  return `schemas/${filename}`;
+}
+
+export async function getWeavoApp() {
+  if (!cachedWeavoApp) {
+    cachedWeavoApp = await readJson(WEAVO_APP_FILE);
   }
-  return null;
+  return cachedWeavoApp;
+}
+
+function invalidateCache() {
+  cachedWeavoApp = null;
+  cachedWeaves = null;
+}
+
+/** Find the manifest filename for a weave id via weavo.app.json. */
+async function getManifestFile(weaveId) {
+  const weavoApp = await getWeavoApp();
+  const entry = weavoApp.weaves?.[weaveId];
+
+  if (!entry?.manifest) {
+    return null;
+  }
+
+  const manifest = await readJson(entry.manifest);
+  return { file: entry.manifest, manifest };
 }
 
 async function loadManifests() {
@@ -41,7 +64,12 @@ async function loadManifests() {
     return cachedWeaves;
   }
 
-  cachedWeaves = await Promise.all(MANIFEST_FILES.map((file) => readJson(file)));
+  const weavoApp = await getWeavoApp();
+  const manifests = await Promise.all(
+    Object.values(weavoApp.weaves ?? {}).map((entry) => readJson(entry.manifest))
+  );
+
+  cachedWeaves = manifests;
   return cachedWeaves;
 }
 
@@ -55,7 +83,7 @@ export async function getWeaveById(weaveId) {
 }
 
 export async function getSchemaByFilename(filename) {
-  return readJson(filename);
+  return readJson(normalizeSchemaPath(filename));
 }
 
 /**
@@ -70,18 +98,19 @@ export async function getResolvedWeave(weaveId) {
 
   const schemas = {};
 
-  for (const [id, entry] of Object.entries(manifest.schemas)) {
+  for (const [id, entry] of Object.entries(manifest.schemas ?? {})) {
     schemas[id] = {
       id,
       title: entry.title ?? id,
       file: entry.file,
+      fixture: entry.fixture === true,
       schema: await getSchemaByFilename(entry.file),
     };
   }
 
-  const defaultId = manifest.default ?? Object.keys(schemas)[0];
+  const defaultId = manifest.default ?? Object.keys(schemas).find((id) => !schemas[id].fixture) ?? null;
 
-  if (!schemas[defaultId]) {
+  if (defaultId && !schemas[defaultId]) {
     throw new Error(`[Weavo] Default schema "${defaultId}" not found in weave "${manifest.id}"`);
   }
 
@@ -99,7 +128,7 @@ function isValidSchemaShape(schema) {
 }
 
 /**
- * Create or overwrite a schema in a weave: write `{schemaId}.schema.json`
+ * Create or overwrite a schema in a weave: write `schemas/{schemaId}.schema.json`
  * and register it in the weave manifest. Returns the saved entry.
  */
 export async function saveSchema(weaveId, { schemaId, title, schema }) {
@@ -117,7 +146,7 @@ export async function saveSchema(weaveId, { schemaId, title, schema }) {
   }
 
   const { file: manifestFile, manifest } = found;
-  const schemaFile = `${schemaId}.schema.json`;
+  const schemaFile = `schemas/${schemaId}.schema.json`;
 
   await writeJson(schemaFile, schema);
 
@@ -128,9 +157,7 @@ export async function saveSchema(weaveId, { schemaId, title, schema }) {
   };
 
   await writeJson(manifestFile, manifest);
-
-  // Invalidate cache so subsequent fetches pick up the new schema.
-  cachedWeaves = null;
+  invalidateCache();
 
   return { schemaId, title: manifest.schemas[schemaId].title, file: schemaFile };
 }

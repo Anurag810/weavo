@@ -17,9 +17,10 @@
               "type": "Navbar",
               "props": {
                 "items": [
-                  { "label": "Landing", "href": "#/landing" },
-                  { "label": "Components", "href": "#/components" },
-                  { "label": "AI Assistant", "href": "#/search" }
+                  { "label": "Landing", "href": "#/dev/landing" },
+                  { "label": "Components", "href": "#/dev/components" },
+                  { "label": "Playground", "href": "#/playground" },
+                  { "label": "Themes", "href": "#/theme-editor" }
                 ],
                 "activeIndex": 1
               }
@@ -58,7 +59,7 @@
             {
               "type": "Badge",
               "props": { "variant": "primary" },
-              "children": "22 Components · Schema-Ready"
+              "children": "26 Components · Schema-Ready"
             },
             {
               "type": "h1",
@@ -89,7 +90,7 @@
               "type": "div",
               "props": { "className": "weavo-landing-stat" },
               "children": [
-                { "type": "strong", "children": "22" },
+                { "type": "strong", "children": "26" },
                 { "type": "span", "children": "UI Components" }
               ]
             },
@@ -105,8 +106,8 @@
               "type": "div",
               "props": { "className": "weavo-landing-stat" },
               "children": [
-                { "type": "strong", "children": "100%" },
-                { "type": "span", "children": "Theme-Aware" }
+                { "type": "strong", "children": "Table" },
+                { "type": "span", "children": "Compound Grid" }
               ]
             }
           ]
@@ -444,6 +445,60 @@
         },
         {
           "type": "Section",
+          "props": { "className": "weavo-landing-section", "id": "tables" },
+          "children": [
+            {
+              "type": "h2",
+              "props": { "className": "weavo-landing-section-title" },
+              "children": "Tables"
+            },
+            {
+              "type": "p",
+              "props": { "className": "weavo-landing-section-desc" },
+              "children": "Compound Table with Header, Row, Footer, and Cell — responsive stacked layout on small screens."
+            },
+            {
+              "type": "Table",
+              "props": { "columnCount": 3 },
+              "children": [
+                {
+                  "type": "Table.Header",
+                  "children": [
+                    { "type": "Table.Cell", "children": "Component" },
+                    { "type": "Table.Cell", "children": "Status" },
+                    { "type": "Table.Cell", "children": "Notes" }
+                  ]
+                },
+                {
+                  "type": "Table.Row",
+                  "children": [
+                    { "type": "Table.Cell", "props": { "data-label": "Component" }, "children": "Table" },
+                    { "type": "Table.Cell", "props": { "data-label": "Status" }, "children": "Done" },
+                    { "type": "Table.Cell", "props": { "data-label": "Notes" }, "children": "Playground preset + column sync" }
+                  ]
+                },
+                {
+                  "type": "Table.Row",
+                  "children": [
+                    { "type": "Table.Cell", "props": { "data-label": "Component" }, "children": "Panel / Field" },
+                    { "type": "Table.Cell", "props": { "data-label": "Status" }, "children": "Done" },
+                    { "type": "Table.Cell", "props": { "data-label": "Notes" }, "children": "Shared tool + schema components" }
+                  ]
+                },
+                {
+                  "type": "Table.Footer",
+                  "children": [
+                    { "type": "Table.Cell", "children": "26 components total" },
+                    { "type": "Table.Cell", "children": "Theme-aware" },
+                    { "type": "Table.Cell", "children": "JSON-renderable" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Section",
           "props": { "className": "weavo-landing-section", "id": "overlays" },
           "children": [
             {
@@ -484,8 +539,9 @@
               "type": "Section",
               "props": { "className": "weavo-landing-footer-links", "direction": "row" },
               "children": [
-                { "type": "a", "props": { "href": "#/landing" }, "children": "Landing" },
-                { "type": "a", "props": { "href": "#/search" }, "children": "AI Assistant" },
+                { "type": "a", "props": { "href": "#/dev/landing" }, "children": "Landing" },
+                { "type": "a", "props": { "href": "#/playground" }, "children": "Playground" },
+                { "type": "a", "props": { "href": "#/theme-editor" }, "children": "Theme Editor" },
                 { "type": "a", "props": { "href": "https://github.com/Anurag810/weavo" }, "children": "GitHub" }
               ]
             },

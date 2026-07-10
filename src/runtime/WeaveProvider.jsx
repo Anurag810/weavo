@@ -1,15 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getSchemaIdFromHash, setSchemaHash } from "./hash-routing.js";
+import { getSchemaIdFromHash, parseHashRoute, setWeaveHash } from "./hash-routing.js";
 
 const WeaveContext = createContext(null);
 
-export function WeaveProvider({ weave, children }) {
+export function WeaveProvider({ weave, weavoApp = null, children }) {
   const [activeSchemaId, setActiveSchemaIdState] = useState(() => {
-    return getSchemaIdFromHash(weave) ?? weave.default;
+    return getSchemaIdFromHash(weave, weavoApp) ?? weave.default;
   });
 
   const [modal, setModal] = useState(null);
-
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [userDetails, setUserDetails] = useState({});
 
@@ -23,7 +22,7 @@ export function WeaveProvider({ weave, children }) {
       setActiveSchemaIdState(schemaId);
 
       if (updateHash) {
-        setSchemaHash(schemaId);
+        setWeaveHash(weave.id, schemaId);
       }
 
       return true;
@@ -40,7 +39,6 @@ export function WeaveProvider({ weave, children }) {
       return false;
     }
 
-    // Demo credentials — replace with API auth in v0.3
     if (username !== "admin" || password !== "admin") {
       window.alert("Invalid username or password.");
       return false;
@@ -57,7 +55,6 @@ export function WeaveProvider({ weave, children }) {
     setUserDetails({});
   }, []);
 
-
   const showModal = useCallback((header, body, footer) => {
     setModal({ header, body, footer });
   }, []);
@@ -68,7 +65,13 @@ export function WeaveProvider({ weave, children }) {
 
   useEffect(() => {
     const syncFromHash = () => {
-      const id = getSchemaIdFromHash(weave);
+      const route = parseHashRoute(window.location.hash, weavoApp);
+
+      if (route.type !== "weave" || route.weaveId !== weave.id) {
+        return;
+      }
+
+      const id = getSchemaIdFromHash(weave, weavoApp);
       if (id) {
         setActiveSchemaIdState(id);
       }
@@ -76,13 +79,19 @@ export function WeaveProvider({ weave, children }) {
 
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
-  }, [weave]);
+  }, [weave, weavoApp]);
 
   useEffect(() => {
-    if (!getSchemaIdFromHash(weave)) {
-      setSchemaHash(activeSchemaId);
+    const id = getSchemaIdFromHash(weave, weavoApp) ?? weave.default ?? null;
+    if (id) {
+      setActiveSchemaIdState(id);
     }
-  }, [activeSchemaId, weave]);
+
+    const route = parseHashRoute(window.location.hash, weavoApp);
+    if (route.type === "weave" && route.weaveId === weave.id && id) {
+      setWeaveHash(weave.id, id);
+    }
+  }, [weave, weavoApp]);
 
   useEffect(() => {
     setModal(null);

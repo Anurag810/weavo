@@ -36,6 +36,16 @@
   letter-spacing: -0.02em;
 }
 
+.weavo-pg-tool-link {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
 .weavo-pg-status {
   flex-basis: 100%;
   font-size: var(--font-sm);

@@ -1,6 +1,6 @@
 import React from "react";
-import { ComponentMap } from "../components";
-import { bindListeners } from "../js/event-handlers";
+import { ComponentMap } from "../../components";
+import { bindListeners } from "../events/event-handlers";
 import { getScope, resolveDeep, resolveTemplate } from "./template.js";
 
 export { validateSchema, validateNode } from "./validate-schema.js";

@@ -2,6 +2,7 @@
  * @typedef {Object} WeaveSchemaEntry
  * @property {string} title
  * @property {string} file
+ * @property {boolean} [fixture] — tool preview only (e.g. theme editor), not a routed app page
  */
 
 /**
@@ -17,6 +18,7 @@
  * @property {string} id
  * @property {string} title
  * @property {string} file
+ * @property {boolean} [fixture]
  * @property {Object} schema
  */
 

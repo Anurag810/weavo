@@ -1,7 +1,7 @@
 import { useMemo } from "react";
-import { PreviewContext, SchemaPreview } from "../components/preview/index.js";
-import { builderRevision } from "../components/preview/preview-utils.js";
-import { Panel } from "../components/ui/Panel.jsx";
+import { PreviewContext, SchemaPreview } from "../../components/preview/index.js";
+import { builderRevision } from "../../components/preview/preview-utils.js";
+import { Panel } from "../../components/ui/Panel.jsx";
 import { useDataSource } from "./DataSourceProvider.jsx";
 
 export function PreviewPanel({ schema, nodes }) {

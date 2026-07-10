@@ -5,6 +5,7 @@ import {
   getWeaveById,
   getResolvedWeave,
   getSchemaByFilename,
+  getWeavoApp,
   saveSchema,
 } from "./server/weave-store.js";
 
@@ -16,6 +17,15 @@ app.use(express.json());
 
 app.get("/api/weavo.ping", (_req, res) => {
   res.status(200).send({ message: "pong" });
+});
+
+app.get("/api/weavo.app", async (_req, res) => {
+  try {
+    const weavoApp = await getWeavoApp();
+    res.status(200).send({ message: "WeavoApp fetched successfully", data: weavoApp });
+  } catch (error) {
+    res.status(500).send({ message: "Error fetching WeavoApp", error: error.message });
+  }
 });
 
 app.get("/api/weavo.get-all-weaves", async (_req, res) => {

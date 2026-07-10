@@ -1,6 +1,6 @@
-import { ComponentMap } from "../components";
-import listenerRegistry from "../js/listeners.js";
-import { resolveListener } from "../js/event-handlers.js";
+import { ComponentMap } from "../../components";
+import listenerRegistry from "../events/listeners.js";
+import { resolveListener } from "../events/event-handlers.js";
 
 const HTML_TAGS = new Set([
   "a", "article", "aside", "button", "code", "div", "em", "footer", "form",

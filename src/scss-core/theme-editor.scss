@@ -24,6 +24,16 @@
   font-size: var(--font-lg);
 }
 
+.weavo-te-tool-link {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
 .weavo-te-toolbar-actions {
   display: flex;
   align-items: center;

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { validateSchema } from "../schema-renderer/renderer.jsx";
-import { saveSchema } from "../weave/fetchWeave.js";
-import { useWeave } from "../weave/WeaveProvider.jsx";
+import { validateSchema } from "../../core/renderer/renderer.jsx";
+import { saveSchema } from "../../runtime/fetchWeave.js";
+import { useWeave } from "../../runtime/WeaveProvider.jsx";
 import { useBuilder } from "./BuilderProvider.jsx";
 
 const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/;
@@ -54,7 +54,7 @@ export function PlaygroundToolbar({ schema }) {
       const result = await saveSchema(weave.id, { schemaId: id, title: title.trim() || id, schema });
       setStatus({
         kind: "success",
-        message: `Saved ${result.file}. Open #/${id} to view it (reload to refresh the weave).`,
+        message: `Saved ${result.file}. Use "Load schema…" to reopen it.`,
       });
     } catch (err) {
       setStatus({ kind: "error", message: err.message });
@@ -67,6 +67,9 @@ export function PlaygroundToolbar({ schema }) {
     <div className="weavo-pg-toolbar">
       <div className="weavo-pg-toolbar-group">
         <span className="weavo-pg-brand">Weavo Playground</span>
+        <a className="weavo-pg-tool-link" href="#/theme-editor">
+          Theme Editor
+        </a>
       </div>
 
       <div className="weavo-pg-toolbar-group">

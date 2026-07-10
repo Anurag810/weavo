@@ -1,19 +1,20 @@
 {
-  "id": "app",
-  "name": "Weavo",
+  "id": "dev",
+  "name": "Development Workspace",
   "default": "landing",
   "schemas": {
     "landing": {
       "title": "Landing Page",
-      "file": "landing.schema.json"
+      "file": "schemas/landing.schema.json"
     },
     "components": {
       "title": "Component Library",
-      "file": "components.schema.json"
+      "file": "schemas/components.schema.json",
+      "fixture": true
     },
     "search": {
       "title": "AI Assistant",
-      "file": "search.schema.json"
+      "file": "schemas/search.schema.json"
     }
   }
 }

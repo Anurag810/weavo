@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { ColorInput } from "../components/ui/ColorInput.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Panel } from "../components/ui/Panel.jsx";
-import { useTheme } from "../theme-system/ThemeProvider.jsx";
-import { applyTheme, getStoredThemeId } from "../theme-system/apply-theme.js";
+import { ColorInput } from "../../components/ui/ColorInput.jsx";
+import { Field } from "../../components/ui/Field.jsx";
+import { Panel } from "../../components/ui/Panel.jsx";
+import { useTheme } from "../../core/themes/ThemeProvider.jsx";
+import { applyTheme, getStoredThemeId } from "../../core/themes/apply-theme.js";
 import { ThemePreview } from "./ThemePreview.jsx";
 import {
   BASIC_TOKEN_GROUPS,
@@ -119,6 +119,9 @@ export function ThemeEditorPage() {
     <div className="weavo-te">
       <header className="weavo-te-toolbar">
         <span className="weavo-te-brand">Weavo Theme Editor</span>
+        <a className="weavo-te-tool-link" href="#/playground">
+          Playground
+        </a>
         <div className="weavo-te-toolbar-actions">
           <select
             className="weavo-field-input"

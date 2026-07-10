@@ -9,17 +9,17 @@
 
 ## Current Status
 
-Weavo is an early-stage, schema-driven UI framework. The app renders entirely from JSON via the **Weave** system — three production-style schemas (`landing`, `components`, `search`) grouped in `app.weave.json`.
+Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **WeavoApp** (`src/app/weavo.app.json`) with a `dev` weave that groups `landing`, `components`, and `search` schemas. URLs use `#/{weaveId}/{schemaId}` (e.g. `#/dev/landing`).
 
 
 | Milestone                    | Progress | Summary                                                                             |
 | ---------------------------- | -------- | ----------------------------------------------------------------------------------- |
-| **v0.1** — SCSS + components | ~98%     | CSS-variable theming, light/dark themes, 21 components, polished SCSS               |
-| **v0.2** — Schema renderer   | ~92%     | Recursive renderer, Weaves, hash routing, validation, `openModal`, event listeners |
-| **v0.3** — Backend API       | ~15%     | Express + Ollama AI endpoints; schema/theme storage not started                     |
-| **v0.4** — CLI               | ~25%     | `dev`, `build`, `setup-requirements` only                                           |
-| **v0.5** — Docs + playground | ~40%     | Drag-and-drop playground at `#/playground` with live preview, validation, JSON view |
-| **v1.0** — Builder MVP       | ~35%     | Palette, nested canvas, props panel, and save-to-disk schemas                       |
+| **v0.1** — SCSS + components | ~98%     | CSS-variable theming, light/dark themes, 26 components, polished SCSS                    |
+| **v0.2** — Schema renderer   | ~95%     | Recursive renderer, Weaves, hash routing, validation, templates, event listeners        |
+| **v0.3** — Backend API       | ~35%     | Express + Ollama; weave/schema save API; theme CRUD and DB not started                  |
+| **v0.4** — CLI               | ~25%     | `dev`, `build`, `setup-requirements` only                                             |
+| **v0.5** — Docs + playground | ~55%     | Drag-and-drop playground, data source panel, theme editor; docs site not started        |
+| **v1.0** — Builder MVP       | ~50%     | Palette, canvas, props/JSON/data panels, live preview, save-to-disk schemas             |
 
 
 ## Recent Progress
@@ -27,25 +27,32 @@ Weavo is an early-stage, schema-driven UI framework. The app renders entirely fr
 
 | Area                       | Status  | Details                                                                                              |
 | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| **Theme system**           | Done    | `ThemeProvider`, light/dark switching, `localStorage`, `setTheme` listener                           |
-| **Weave system**           | Done    | `WeaveProvider`, `SchemaRenderer`, `app.weave.json`, hash routing, `loadSchema` listener             |
-| **Schema registry**        | Done    | `src/weave/schema-registry.js` maps filenames → imported JSON                                        |
-| **Event listeners**        | Done    | Root + props `listeners`; handlers: `loadSchema`, `setTheme`, `openModal`, `closeModal`, etc. |
-| **Schema validation**      | Done    | `validate-schema.js` — structure, types, listeners; runs before render in `SchemaRenderer`   |
-| **Landing page**           | Done    | Full marketing site from built using Weavo. `landing.schema.json` (features, roadmap, FAQ, showcase) |
-| **Component library page** | Done    | `components.schema.json` — buttons, cards, tabs, accordion, modal, spinners                          |
-| **AI assistant page**      | Done    | `search.schema.json` — chat UI Preview page                                                          |
+| **Theme system**           | Done    | `ThemeProvider`, light/dark + custom themes, `localStorage`, `setTheme` listener                     |
+| **Theme editor**           | Done    | `#/theme-editor` — basic tokens, live preview, save/delete, export/import `.theme.json`              |
+| **Weave system**           | Done    | `WeavoAppProvider`, `WeaveProvider`, `weavo.app.json`, `#/{weave}/{schema}` routing, `loadSchema` / `loadWeave` |
+| **Playground**             | Done    | `#/playground` — drag-and-drop builder, live preview, JSON/props/data panels, schema save API        |
+| **Data binding**           | Partial | `{{ data.x }}` templates in renderer; Data Source panel in playground                                |
+| **Schema registry**        | Done    | Weave manifests under `src/app/weaves/`; preview refs in `src/app/schema-registry.js`                   |
+| **Event listeners**        | Done    | Root + props `listeners`; handlers: `loadSchema`, `loadWeave`, `setTheme`, `openModal`, etc.           |
+| **Schema validation**      | Done    | `validate-schema.js` — structure, types, listeners; runs in `SchemaRenderer` and playground           |
+| **Landing page**           | Done    | `landing.schema.json` — features, roadmap, FAQ, component showcase                                   |
+| **Component library page** | Done    | `components.schema.json` — buttons, cards, tabs, accordion, table, modal, spinners                   |
+| **AI assistant page**      | Done    | `search.schema.json` — chat UI preview page                                                          |
 | **Dev console events**     | Planned | `weavo.on` / debug logging — deferred                                                                |
 
 
 ### Active routes
 
 
-| Hash           | Schema                   | Description                      |
-| -------------- | ------------------------ | -------------------------------- |
-| `#/landing`    | `landing.schema.json`    | Product landing page (default)   |
-| `#/components` | `components.schema.json` | Component library showcase       |
-| `#/search`     | `search.schema.json`     | AI assistant interface (preview) |
+| Hash                 | Schema / tool            | Description                              |
+| -------------------- | ------------------------ | ---------------------------------------- |
+| `#/dev/landing`      | `landing.schema.json`    | Product landing page (default)           |
+| `#/dev/components`   | `components.schema.json` | Component library showcase               |
+| `#/dev/search`       | `search.schema.json`     | AI assistant interface (preview)         |
+| `#/playground`       | *(framework tool)*       | Drag-and-drop schema builder             |
+| `#/theme-editor`     | *(framework tool)*       | Custom theme editor + live preview       |
+
+Legacy single-segment hashes (`#/landing`) redirect into the default weave (`#/dev/landing`).
 
 
 ---
@@ -138,28 +145,23 @@ weavo/
 │   │   └── landing.scss      # Landing page styles
 │   ├── components/
 │   │   ├── layouts/          # Page, Header, Footer, Sidebar, Main, Section, Navbar, Container
-│   │   ├── ui/               # Button, Input, Card, Modal, Tabs, etc.
+│   │   ├── ui/               # Button, Input, Card, Modal, Tabs, Table, Panel, etc.
+│   │   ├── preview/          # SchemaPreview, PreviewBoundary (tool/runtime)
 │   │   ├── withWeavoLayout.jsx
 │   │   └── index.jsx         # ComponentMap registry
-│   ├── weave/                # Weave system — multi-schema groups + routing
-│   │   ├── WeaveProvider.jsx
-│   │   ├── SchemaRenderer.jsx
-│   │   ├── resolveWeave.js
-│   │   └── schema-registry.js
-│   ├── theme-system/         # ThemeProvider, apply-theme, registry, token keys
-│   │   ├── ThemeProvider.jsx
-│   │   ├── apply-theme.js
-│   │   ├── theme-registry.js
-│   │   └── token-keys.js
-│   ├── schema-renderer/
-│   │   ├── renderer.jsx      # JSON → React recursive renderer
-│   │   ├── validate-schema.js # validateSchema / validateNode (structure, types, listeners)
-│   │   └── ai-models/        # Ollama integration (WeavoAI)
-│   ├── js/
-│   │   ├── event-handlers.js # Listener binding for schema events
-│   │   └── listeners.js      # Handler registry (alert, navigate, callAI, etc.)
-│   ├── builder/
-│   │   └── mock-schemas/     # Application schemas + .wv DSL sample
+│   ├── core/                   # Framework engine
+│   │   ├── renderer/           # JSON → React (renderNode, validate-schema)
+│   │   ├── themes/             # ThemeProvider, apply-theme, registry
+│   │   └── events/             # Schema listener registry + event binding
+│   ├── runtime/                # Boot, routing, WeaveProvider, API clients
+│   ├── tools/
+│   │   ├── playground/         # Drag-and-drop builder (`#/playground`)
+│   │   └── theme-editor/       # Custom theme editor (`#/theme-editor`)
+│   ├── app/                    # Monorepo app data (this repo's WeavoApp)
+│   │   ├── weavo.app.json      # App boot config
+│   │   ├── schema-registry.js  # App-level preview schema refs
+│   │   ├── weaves/             # Weave manifests (one per UI workspace)
+│   │   └── schemas/            # Page schemas + .wv DSL sample
 │   └── tests/                # Manual AI smoke test
 ├── public/                   # Static assets
 ├── package.json
@@ -167,59 +169,76 @@ weavo/
 └── README.md
 ```
 
-**Planned but not yet present:** `targets/`, `backend/` (separate package), `docs/`, `examples/`, Rust source files, user theme editor.
+**Planned but not yet present:** `targets/`, `backend/` (separate package), docs site, Rust source files (`.wv` compiler), consumer-repo scaffolding (`weavo create-app`).
 
 ---
 
 ## Architecture
 
 ```
-index.html → main.jsx → App.jsx → ThemeProvider → WeaveProvider → SchemaRenderer → renderNode(schema)
+index.html → main.jsx → App.jsx → ThemeProvider → WeavoAppProvider → WeaveProvider → SchemaRenderer
                                                                                         ↓
                                                                                   ComponentMap → React DOM
                                                                                         ↑
                                                                                   app.scss (theming via data-theme)
 ```
 
-The app loads a **Weave** (group of schemas) and a **Theme** (light/dark). Themes apply via `data-theme` on `<html>`; choice persists in `localStorage` (`weavo.theme`).
+The app loads a **WeavoApp** (lists weaves), an active **Weave** (group of schemas), and a **Theme** (light/dark). Themes apply via `data-theme` on `<html>`; choice persists in `localStorage` (`weavo.theme`).
 
 ---
 
-## Weaves — Multi-Schema Groups
+## WeavoApp → Weave → Schema
 
-A **Weave** is a named collection of related schemas. Terminology:
+| Term | Meaning |
+| ---- | ------- |
+| **Schema** | One JSON UI tree (a single screen) |
+| **Weave** | A group of schemas — isolation boundary for one UI workspace |
+| **WeavoApp** | Deployment boot config — lists weaves + `defaultWeave` |
 
+For weave vs schema responsibilities, app isolation, and `#/{weaveId}/{schemaId}` routing, see **[framework-architecture.md](framework-architecture.md)**.
 
-| Term                 | Meaning                                                 |
-| -------------------- | ------------------------------------------------------- |
-| **Schema**           | One JSON UI tree (a single screen)                      |
-| **Weave**            | A group of schemas (e.g. landing + components + search) |
-| **Loom** *(planned)* | Top-level project/workspace containing weaves           |
-
-For weave vs schema responsibilities, app isolation, and the future `#/{weaveId}/{schemaId}` routing contract, see **[framework-architecture.md](framework-architecture.md)**.
-
-### Weave manifest (`app.weave.json`)
+### WeavoApp (`src/app/weavo.app.json`)
 
 ```json
 {
-  "id": "app",
-  "name": "Weavo",
-  "default": "landing",
-  "schemas": {
-    "landing": { "title": "Landing Page", "file": "landing.schema.json" },
-    "components": { "title": "Component Library", "file": "components.schema.json" },
-    "search": { "title": "AI Assistant", "file": "search.schema.json" }
+  "id": "weavo",
+  "name": "Weavo Framework",
+  "defaultWeave": "dev",
+  "weaves": {
+    "dev": {
+      "title": "Development Workspace",
+      "manifest": "weaves/dev.weave.json"
+    }
   }
 }
 ```
 
-Register new schema files in `src/weave/schema-registry.js`, then reference them in a weave manifest.
+### Weave manifest (`src/app/weaves/dev.weave.json`)
+
+```json
+{
+  "id": "dev",
+  "name": "Development Workspace",
+  "default": "landing",
+  "schemas": {
+    "landing": { "title": "Landing Page", "file": "schemas/landing.schema.json" },
+    "components": {
+      "title": "Component Library",
+      "file": "schemas/components.schema.json",
+      "fixture": true
+    },
+    "search": { "title": "AI Assistant", "file": "schemas/search.schema.json" }
+  }
+}
+```
+
+`fixture: true` marks a schema for tool previews (theme editor) while still allowing it as a normal page.
+
+Register new schema files in the weave manifest (or save via Playground API).
 
 ### Switching schemas
 
-**Hash routing (today)** — `#/landing`, `#/components`, `#/search` (single default weave `app`).
-
-**Hash routing (target)** — `#/{weaveId}/{schemaId}` e.g. `#/app/landing` for multi-app isolation. Details in [framework-architecture.md](framework-architecture.md).
+**Hash routing** — `#/{weaveId}/{schemaId}` e.g. `#/dev/landing`. Tools stay global: `#/playground`, `#/theme-editor`.
 
 **Listener** — bind `loadSchema` on any button (schema id must exist in the active weave):
 
@@ -288,10 +307,10 @@ Register new schema files in `src/weave/schema-registry.js`, then reference them
 
 ### Schema validation
 
-[`validate-schema.js`](src/schema-renderer/validate-schema.js) checks schemas before render. Used by `SchemaRenderer` on load; intended for playground **Validate** and API **PUT** (not yet wired).
+[`validate-schema.js`](src/core/renderer/validate-schema.js) checks schemas before render. Used by `SchemaRenderer` on load; intended for playground **Validate** and API **PUT** (not yet wired).
 
 ```javascript
-import { validateSchema } from "./schema-renderer/validate-schema.js";
+import { validateSchema } from "./core/renderer/validate-schema.js";
 
 const { valid, errors, warnings } = validateSchema(schema);
 // errors: [{ path: "$.children[2].type", code: "UNKNOWN_TYPE", message: "..." }]
@@ -308,37 +327,59 @@ const { valid, errors, warnings } = validateSchema(schema);
 
 ### Application schemas
 
-Located in `src/builder/mock-schemas/`:
+Located in `src/app/`:
+
+| Path | Role |
+| ---- | ---- |
+| `weavo.app.json` | App boot config — lists weaves |
+| `weaves/*.weave.json` | Weave manifest — schema registry per workspace |
+| `schemas/*.schema.json` | Page UI trees (saved from Playground or bundled samples) |
 
 
 | File                     | Purpose                                                  |
 | ------------------------ | -------------------------------------------------------- |
-| `app.weave.json`         | **Active** — weave manifest grouping application schemas |
-| `landing.schema.json`    | Product landing page (default route)                     |
-| `components.schema.json` | Component library showcase                               |
-| `search.schema.json`     | AI assistant interface                                   |
-| `schema.wv`              | Custom DSL sample for future Rust/WASM parser            |
+| `weaves/dev.weave.json`  | **Active** — weave manifest for the `dev` workspace      |
+| `schemas/landing.schema.json`    | Product landing page (default route)             |
+| `schemas/components.schema.json` | Component library showcase (+ theme editor fixture) |
+| `schemas/search.schema.json`     | AI assistant interface                           |
+| `schemas/schema.wv`              | Custom DSL sample for future Rust/WASM parser    |
 
 
 ### Event listeners
 
-Handlers registered in `src/js/listeners.js`: `alert`, `log`, `navigate`, `loadSchema`, `setTheme`, `openModal`, `closeModal`, `external`, `scrollTo`, `callAPI`, `setState`, `onClick`.
+Handlers registered in `src/core/events/listeners.js`: `alert`, `log`, `navigate`, `loadSchema`, `loadWeave`, `setTheme`, `openModal`, `closeModal`, `external`, `scrollTo`, `callAPI`, `setState`, `onClick`.
 
 ---
 
 ## Playground (Drag-and-Drop Builder)
 
-Open the visual builder at [`#/playground`](http://localhost:5173/#/playground) (also linked from the landing navbar). The Playground lives in `src/playground/` and reuses the same renderer and validator as the app.
+Open the visual builder at [`#/playground`](http://localhost:5173/#/playground). The Playground lives in `src/tools/playground/` and reuses the same renderer and validator as the app.
 
 | Area | What it does |
 | ---- | ------------ |
-| **Palette** (left) | Drag Layout, UI, and Text components onto the canvas |
-| **Canvas** (center) | Drop, select, reorder, and nest components into containers; delete per node |
+| **Palette** (left) | Drag Layout, UI, Text, and Tools components onto the canvas |
+| **Canvas** (center) | Drop, select, reorder, and nest components; delete per node |
 | **Validation** (center, bottom) | Live results from `validateSchema` |
-| **Right panel** | Tabs for **Preview** (live `renderNode`), **JSON** (view/apply raw schema), and **Properties** (edit selected node) |
-| **Toolbar** | Load an existing schema, set a `schema-id` + title, **Clear**, and **Save** |
+| **Right panel** | **Preview** (live `renderNode`), **JSON** (view/apply raw schema), **Properties**, **Data** (fetch URL + bind `{{ data.x }}`) |
+| **Toolbar** | Load schema, set id + title, **Clear**, and **Save** to API |
 
-**Save** posts to `POST /api/weavo.weave/:weaveId/schema`, which writes `src/builder/mock-schemas/{schema-id}.schema.json` and registers it in `app.weave.json`. The Express server (`npm run serve`) must be running. After saving, reload and open `#/{schema-id}` to view the new page.
+**Save** posts to `POST /api/weavo.weave/:weaveId/schema`, which writes `src/app/schemas/{schema-id}.schema.json` and registers it in `src/app/weaves/{weave}.weave.json`. The Express server (`npm run serve`) must be running. After saving, reload and open `#/dev/{schema-id}` to view the new page.
+
+See also [playground.md](playground.md) for palette catalog details.
+
+## Theme Editor
+
+Open at [`#/theme-editor`](http://localhost:5173/#/theme-editor). Edit custom themes (id, name, extends light/dark, key color tokens), preview live against `components.schema.json`, and save to `localStorage` or export/import `.theme.json`.
+
+| Feature | Status |
+| ------- | ------ |
+| Basic token form | Done |
+| Live preview | Done |
+| Save / delete custom themes | Done |
+| Export / import `.theme.json` | Done |
+| Advanced token editor (all keys) | Planned |
+| Weave default theme in manifest | Planned |
+| Backend theme API | Planned |
 
 ```mermaid
 flowchart LR
@@ -346,8 +387,8 @@ flowchart LR
   Canvas -->|treeToSchema| Preview
   Canvas -->|treeToSchema| JSON
   Canvas -->|Save| API[POST schema API]
-  API --> Disk["mock-schemas/*.schema.json"]
-  API --> Manifest[app.weave.json]
+  API --> Disk["app/schemas/*.schema.json"]
+  API --> Manifest["app/weaves/*.weave.json"]
 ```
 
 ---
@@ -382,7 +423,7 @@ Persistence: `localStorage` key `weavo.theme`.
 ### React API
 
 ```jsx
-import { ThemeProvider, useTheme } from "./theme-system";
+import { ThemeProvider, useTheme } from "./core/themes";
 
 const { themeId, setTheme, themes, isDark } = useTheme();
 setTheme("dark");
@@ -404,9 +445,9 @@ setTheme("dark");
 
 Landing page topbar includes **Light** and **Dark** buttons using this pattern.
 
-### JSON custom themes (Phase 2 — format defined, not UI)
+### JSON custom themes (Phase 2 — editor + local registry)
 
-Future user themes and v0.3 `POST /theme` will use:
+Custom themes use this format (validated against `[THEME_TOKEN_KEYS](src/core/themes/token-keys.js)`):
 
 ```json
 {
@@ -422,19 +463,19 @@ Future user themes and v0.3 `POST /theme` will use:
 }
 ```
 
-- `extends` — optional base (`light` | `dark` | theme id)
-- `tokens` — flat map validated against `[THEME_TOKEN_KEYS](src/theme-system/token-keys.js)`
-- `registerTheme()` in `[theme-registry.js](src/theme-system/theme-registry.js)` — stub ready for Phase 2
+- `extends` — base SCSS theme (`light` | `dark`); custom tokens layer on top via CSS variables
+- **Theme editor** at `#/theme-editor` — create, preview, save to `localStorage`, export/import `.theme.json`
+- `registerTheme()` / `theme-registry.js` — custom themes restored on boot
 
-### Future: user theme creation (Phase 3)
+### Future: theme platform (Phase 3)
 
-Theme editor in builder, import/export `.theme.json`, API persistence, weave-level default theme in `app.weave.json`.
+Advanced token editor, weave-level default theme in `weavo.app.json`, backend `POST /theme`, theme gallery.
 
 ---
 
 ## Component Library
 
-**21 components** — 8 layouts + 13 UI. All are implemented and styled via `scss-core/`. Compound subcomponents use dotted names in `ComponentMap` (e.g. `Card.Header`, `Tabs.TabPanel`).
+**26 components** — 8 layouts + 18 UI primitives. All styled via `scss-core/`. Compound subcomponents use dotted names in `ComponentMap` (e.g. `Card.Header`, `Table.Cell`).
 
 ### Layout Components (8/8)
 
@@ -451,7 +492,7 @@ Theme editor in builder, import/export `.theme.json`, API persistence, weave-lev
 | Container | Done   | In ComponentMap; flex wrapper          |
 
 
-### UI Components (13/13)
+### UI Components (18/18)
 
 
 | Component       | Status | Notes                                                 |
@@ -460,19 +501,24 @@ Theme editor in builder, import/export `.theme.json`, API persistence, weave-lev
 | Input           | Done   | Text input                                            |
 | Card            | Done   | Compound: `.Header`, `.Body`, `.Footer`               |
 | Badge           | Done   | `variant`; uses `children`                            |
-| Modal           | Done   | Compound + Escape/overlay; `defaultOpen`; dynamic via `openModal` listener |
+| Modal           | Done   | Compound + Escape/overlay; dynamic via `openModal`      |
 | Accordion       | Done   | Compound + toggle; `allowMultiple`, `defaultIndex`    |
 | Tooltip         | Done   | Hover/focus                                           |
 | Tabs            | Done   | Compound: `.TabList`, `.Tab`, `.TabPanel`             |
 | Spinner         | Done   | Size/variant via className                            |
 | ProgressBar     | Done   | `value`, `size`, `variant`, `speed`                   |
 | List / ListItem | Done   | Styled `<ul>` / `<li>`                                |
-| Icon            | Done   | Lucide wrapper by `name`; available via `ComponentMap` (`...UI` spread) |
+| Icon            | Done   | Lucide wrapper by `name`                              |
+| Radio / RadioGroup | Done | Single-choice inputs; `setTheme` in demo schemas      |
+| Table           | Done   | Compound: `.Header`, `.Row`, `.Footer`, `.Cell`       |
+| Panel           | Done   | Titled panel shell (tools + schema)                   |
+| Field           | Done   | Labelled form field wrapper                           |
+| ColorInput      | Done   | Color swatch + text input                             |
 
 
 ### Planned components
 
-Dropdown, Avatar, Toast, Stepper, Table (commented out in `components/index.jsx`).
+Dropdown, Avatar, Toast, Stepper.
 
 ---
 
@@ -481,14 +527,16 @@ Dropdown, Avatar, Toast, Stepper, Table (commented out in `components/index.jsx`
 Express server at `src/server.js` (port 3000).
 
 
-| Route                     | Status  | Description               |
-| ------------------------- | ------- | ------------------------- |
-| `GET /api/ping`           | Done    | Health check → `"pong"`   |
-| `GET /api/ai?message=...` | Done    | Ollama chat via `WeavoAI` |
-| `POST /schema`            | Planned | Save schema               |
-| `GET /schema/:id`         | Planned | Load schema               |
-| `POST /theme`             | Planned | Save theme                |
-| `GET /theme/:id`          | Planned | Load theme                |
+| Route                                      | Status  | Description                          |
+| ------------------------------------------ | ------- | ------------------------------------ |
+| `GET /api/ping`                            | Done    | Health check → `"pong"`              |
+| `GET /api/ai?message=...`                  | Done    | Ollama chat via `WeavoAI`            |
+| `GET /api/weavo.weave/:weaveId`            | Done    | Weave manifest                       |
+| `GET /api/weavo.weave/:weaveId/resolved`   | Done    | Full weave with schema trees         |
+| `POST /api/weavo.weave/:weaveId/schema`    | Done    | Playground save schema               |
+| `GET /api/weavo.weave/:weaveId/schema/:id` | Done    | Load single schema                   |
+| `POST /theme`                              | Planned | Save theme                           |
+| `GET /theme/:id`                           | Planned | Load theme                           |
 
 
 ---
@@ -510,33 +558,34 @@ Express server at `src/server.js` (port 3000).
 **React Component Library (`components/`)**
 
 - [x] Vite + React 19 + SCSS (JavaScript, not TypeScript)
-- [x] 21 components with `variant`, `size`, compound subcomponents + Lucide Icons Wrapper
+- [x] 26 components with `variant`, `size`, compound subcomponents + Lucide Icons Wrapper
 - [x] Linked to shared SCSS from `scss-core/`
 - [x] Theme-aware via CSS variables (no per-component theme props required)
 
 ### v0.2 — JSON Schema & Renderer Engine
 
-**Schema System (`schema-renderer/`)**
+**Schema System (`core/renderer/`)**
 
 - [x] JSON schema format (`type`, `props`, `styles`, `children`)
 - [x] Recursive renderer engine
 - [x] ComponentMap resolution + HTML tag fallback
 - [x] Props and inline style mapping
 - [x] Event listener binding (`alert`, `navigate`, `loadSchema`, `callAI`, etc.)
-- [x] Multi-schema Weaves with hash routing (`#/landing`, `#/components`, `#/search`)
+- [x] Multi-schema Weaves with hash routing (`#/dev/landing`, `#/dev/components`, `#/dev/search`)
 - [x] Application schemas (landing, components, search) with professional content
 - [x] `loadSchema` listener for programmatic navigation
 - [x] Listeners at node root or inside `props`
 - [x] `setTheme` listener for schema-driven theme switching
 - [x] Schema validation (`validateSchema`, `validateNode` in `validate-schema.js`)
 - [x] Dynamic modal via `openModal` / `closeModal` + `WeaveProvider.showModal`
-- [ ] Shared state / data binding (`model: "chat.input"`)
+- [x] Template bindings `{{ data.x }}` when context includes `data`
+- [ ] Shared state / two-way `model: "chat.input"` binding
 
 ### v0.3 — Backend API for Theme & Schema Storage
 
 - [x] Express chosen; basic init with CORS + JSON parsing
 - [x] Ollama AI integration (`/api/ai`)
-- [ ] Schema CRUD routes
+- [x] Weave + schema save/load API (playground)
 - [ ] Theme CRUD routes
 - [ ] Database integration (MongoDB or PostgreSQL)
 - [ ] Schema validation on upload (reuse `validateSchema` on PUT)
@@ -557,16 +606,20 @@ Express server at `src/server.js` (port 3000).
 - [ ] SCSS token reference
 - [ ] Component props documentation
 - [ ] JSON schema spec
-- [x] Live editor + preview (`#/playground` — JSON view, live preview, validation)
+- [x] Live editor + preview (`#/playground` — JSON, props, data panels, validation)
+- [x] Theme editor (`#/theme-editor` — basic tokens, export/import)
 
 ### v1.0 — UI Builder MVP
 
-- [x] Drag-and-drop builder UI (`src/playground/`)
+- [x] Drag-and-drop builder UI (`src/tools/playground/`)
 - [x] Component palette sidebar
 - [x] Canvas drop zone (nested containers)
 - [x] Auto-generate JSON schema
 - [x] Live preview panel
-- [x] Save to API (writes `*.schema.json` + updates `app.weave.json`)
+- [x] Save to API (writes `*.schema.json` + updates `weaves/*.weave.json`)
+- [x] WeavoApp boot (`weavo.app.json` + `#/{weaveId}/{schemaId}`)
+- [x] `loadWeave` listener for cross-weave navigation
+- [x] Folder layout: `src/app/`, `src/core/`, `src/runtime/`, `src/tools/`
 - [ ] Import / export files, undo/redo
 
 ### Miscellaneous
@@ -584,18 +637,19 @@ Express server at `src/server.js` (port 3000).
 
 ## Known Issues & Next Steps
 
-1. **JSON custom themes** — format defined; `registerTheme()` stub only (no editor or API yet)
+1. **Theme editor v2** — advanced token editor, apply custom theme globally, weave default theme
 2. **Rust compiler** — `Cargo.toml` exists but no `.rs` source files yet
-3. **Tests** — only a manual AI smoke test; method name mismatch in test file
-4. **Data binding** — `model: "chat.input"` in schemas is not wired up
-5. **Playground polish** — no undo/redo, file import/export, or live weave refresh after save (reload to see new schema)
+3. **Tests** — only a manual AI smoke test
+4. **Two-way binding** — `model: "chat.input"` not wired; templates are read-only
+5. **Playground polish** — no undo/redo, file import/export, or live weave refresh after save
+6. **Multi-weave routing** — target `#/{weaveId}/{schemaId}` documented in [framework-architecture.md](framework-architecture.md)
 
 **Suggested next work:**
 
-1. Live weave refresh after Playground save (re-fetch instead of manual reload)
+1. Live weave refresh after Playground save
 2. Undo/redo and node duplication in the builder
-3. Theme editor + import/export `.theme.json`
-4. Frappe-style dev console after builder save/load matures
+3. Advanced theme editor + weave-level theme reference
+4. Child schema / `SchemaRef` for JSON shortening (future)
 
 ---
 

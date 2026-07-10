@@ -53,9 +53,10 @@ This means themes are not tightly coupled to one demo weave or one schema file.
 
 Today the repo does **not** have an `apps/` folder. The current structure is:
 
-- one schema directory: `src/builder/mock-schemas/`
-- one weave manifest today: `app.weave.json`
-- multiple schemas inside that weave
+- one app directory: `src/app/`
+- app boot config: `src/app/weavo.app.json`
+- weave manifests: `src/app/weaves/`
+- page schemas: `src/app/schemas/`
 
 So near-term “multiple app support” should be thought of as:
 
@@ -86,7 +87,7 @@ These are different layers — do not mix their responsibilities.
 | ----- | ---------- | -------------- |
 | **Schema** | One JSON UI tree (`*.schema.json`) | Page structure, components, **and routing intent** (links, `loadSchema`, `navigate`, listeners) |
 | **Weave** | App manifest (`*.weave.json`) | Registry of schema ids → files, default page, **app isolation boundary** |
-| **Loom** *(planned)* | Workspace / org | Top-level container for multiple weaves (multiple apps) |
+| **WeavoApp** | Deployment (`weavo.app.json`) | Lists weaves in this repo/deployment; picks `defaultWeave` |
 
 **Schema declares where to go. Weave declares where you are allowed to go.**
 
@@ -109,36 +110,30 @@ Framework tools stay global and are **not** weave schemas:
 - `#/playground`
 - `#/theme-editor`
 
-## Multi-app routing vision
+## Multi-app routing
 
-Today the demo assumes a single weave (`app`) and URLs look like `#/landing`. The target contract for multiple apps:
+**Contract:** `#/{weaveId}/{schemaId}`
 
-```
-#/{weaveId}/{schemaId}
-```
+Examples (this repo):
 
-Examples:
-
-- `#/app/landing` — demo app, landing page
-- `#/shop/catalog` — another app’s catalog page
-- `#/admin/dashboard` — same schema id name, different weave → no conflict
+- `#/dev/landing` — development weave, landing page
+- `#/dev/components` — component showcase
+- `#/playground` / `#/theme-editor` — framework tools (not weave schemas)
 
 ```mermaid
 flowchart TB
-  loom["Loom workspace"]
-  loom --> weaveA["weave: app"]
-  loom --> weaveB["weave: shop"]
-  weaveA --> s1["schema: landing"]
-  weaveA --> s2["schema: components"]
-  weaveB --> s3["schema: catalog"]
-  weaveB --> s4["schema: dashboard"]
+  weavoApp["WeavoApp: weavo"]
+  weavoApp --> weaveDev["weave: dev"]
+  weaveDev --> s1["schema: landing"]
+  weaveDev --> s2["schema: components"]
+  weaveDev --> s3["schema: search"]
 ```
 
-**Within a weave:** `loadSchema: "products"` resolves to `#/{currentWeave}/products`.
+**Within a weave:** `loadSchema: "components"` resolves to `#/{currentWeave}/components`.
 
-**Across weaves (future):** explicit only, e.g. `loadWeave` with `{ weave: "shop", schema: "catalog" }` — not accidental bare `#/catalog`.
+**Across weaves:** explicit only via `loadWeave` with `{ weave: "other", schema: "page" }`.
 
-**Backward compatibility:** `#/landing` may redirect to `#/app/landing` while a single default weave is bootstrapped.
+**Backward compatibility:** `#/landing` redirects to `#/{defaultWeave}/landing`.
 
 ## Child schema and JSON shortening *(future)*
 

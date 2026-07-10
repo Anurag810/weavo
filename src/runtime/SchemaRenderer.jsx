@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { renderNode, validateSchema } from "../schema-renderer/renderer.jsx";
+import { renderNode, validateSchema } from "../core/renderer/renderer.jsx";
 import { Modal } from "../components/ui";
 import { useWeave } from "./WeaveProvider.jsx";
-import { useTheme } from "../theme-system/ThemeProvider.jsx";
+import { useTheme } from "../core/themes/ThemeProvider.jsx";
 import { isPlaygroundRoute, isThemeEditorRoute } from "./hash-routing.js";
-import { PlaygroundPage } from "../playground/index.js";
-import { ThemeEditorPage } from "../theme-editor/index.js";
+import { useWeavoApp } from "./WeavoAppProvider.jsx";
+import { PlaygroundPage } from "../tools/playground/index.js";
+import { ThemeEditorPage } from "../tools/theme-editor/index.js";
 
 /**
  * Renders the active schema from the current Weave context.
@@ -40,6 +41,7 @@ export function SchemaRenderer() {
     isLoggedIn,
     userDetails,
   } = useWeave();
+  const { setActiveWeave } = useWeavoApp();
   const { themeId, setTheme } = useTheme();
 
   const context = useMemo(
@@ -47,6 +49,7 @@ export function SchemaRenderer() {
       weaveId: weave.id,
       schemaId: activeSchemaId,
       setActiveSchema,
+      setActiveWeave,
       showModal,
       closeModal,
       login,
@@ -61,6 +64,7 @@ export function SchemaRenderer() {
       weave.id,
       activeSchemaId,
       setActiveSchema,
+      setActiveWeave,
       showModal,
       closeModal,
       login,

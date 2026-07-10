@@ -1,0 +1,11 @@
+{
+  "id": "weavo",
+  "name": "Weavo Framework",
+  "defaultWeave": "dev",
+  "weaves": {
+    "dev": {
+      "title": "Development Workspace",
+      "manifest": "weaves/dev.weave.json"
+    }
+  }
+}

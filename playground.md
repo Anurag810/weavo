@@ -3,8 +3,8 @@
 The Playground is a visual, drag-and-drop builder for Weavo schemas. You assemble a UI from a component palette, edit properties, preview it live, and save it as a real `*.schema.json` page in the active weave. It reuses the same renderer and validator as the production app, so what you build is exactly what ships.
 
 - **Route:** `#/playground` (also linked from the landing navbar)
-- **Source:** `src/playground/`
-- **Saves to:** `src/builder/mock-schemas/{schema-id}.schema.json` + `app.weave.json`
+- **Source:** `src/tools/playground/`
+- **Saves to:** `src/app/schemas/{schema-id}.schema.json` + `src/app/weaves/{weave}.weave.json`
 
 ---
 
@@ -61,7 +61,7 @@ flowchart LR
   Canvas -->|treeToSchema| JSON[JsonPanel]
   Canvas -->|validateSchema| Validation[ValidationPanel]
   Canvas -->|Save| API["POST schema API"]
-  API --> Disk["mock-schemas/*.schema.json"]
+  API --> Disk["app/schemas/*.schema.json"]
   API --> Manifest["app.weave.json"]
 ```
 
@@ -69,7 +69,7 @@ The Playground is a React tool, not a weave schema page. `SchemaRenderer` checks
 
 ---
 
-## Module reference (`src/playground/`)
+## Module reference (`src/tools/playground/`)
 
 | File | Responsibility |
 | ---- | -------------- |
@@ -208,12 +208,12 @@ Content-Type: application/json
 Server (`src/server.js` → `src/server/weave-store.js::saveSchema`):
 
 1. Validates `schemaId` (lowercase letters, numbers, dashes) and basic schema shape.
-2. Writes `src/builder/mock-schemas/{schemaId}.schema.json`.
+2. Writes `src/app/schemas/{schemaId}.schema.json`.
 3. Adds/updates `schemas[schemaId] = { title, file }` in `app.weave.json`.
 4. Invalidates the in-memory weave cache.
 5. Returns `{ schemaId, title, file }`.
 
-Client helper: `saveSchema(weaveId, { schemaId, title, schema })` in `src/weave/fetchWeave.js`.
+Client helper: `saveSchema(weaveId, { schemaId, title, schema })` in `src/runtime/fetchWeave.js`.
 
 > The Express server (`npm run serve`) must be running. After a save, reload the app to pick up the new schema, then open `#/{schema-id}`.
 
@@ -223,17 +223,17 @@ The toolbar's **Load schema…** dropdown lists every schema in the current weav
 
 ---
 
-## Files touched outside `src/playground/`
+## Files touched outside `src/tools/playground/`
 
 | File | Change |
 | ---- | ------ |
-| `src/weave/hash-routing.js` | `isPlaygroundRoute()` + `PLAYGROUND_ROUTE` |
-| `src/weave/SchemaRenderer.jsx` | Renders `<PlaygroundPage />` on the playground route (hash listener) |
-| `src/weave/fetchWeave.js` | `saveSchema()` client function |
-| `src/weave/index.js` | Re-exports `saveSchema`, `isPlaygroundRoute`, `PLAYGROUND_ROUTE` |
+| `src/runtime/hash-routing.js` | `isPlaygroundRoute()` + `PLAYGROUND_ROUTE` |
+| `src/runtime/SchemaRenderer.jsx` | Renders `<PlaygroundPage />` on the playground route (hash listener) |
+| `src/runtime/fetchWeave.js` | `saveSchema()` client function |
+| `src/runtime/index.js` | Re-exports `saveSchema`, `isPlaygroundRoute`, `PLAYGROUND_ROUTE` |
 | `src/server/weave-store.js` | `saveSchema()` + cache invalidation |
 | `src/server.js` | `POST /api/weavo.weave/:weaveId/schema` endpoint |
-| `src/builder/mock-schemas/landing.schema.json` | Navbar link to `#/playground` |
+| `src/app/schemas/landing.schema.json` | Sample page schema (not routed by default) |
 | `src/scss-core/app.scss` | Imports `playground.scss` |
 | `package.json` | Adds `@dnd-kit/core`, `@dnd-kit/sortable`, `@dnd-kit/utilities` |
 

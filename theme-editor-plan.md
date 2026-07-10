@@ -137,13 +137,13 @@ The theme editor lives in the framework repo, but the saved theme output should 
 
 ## Files likely involved
 
-- `src/weave/hash-routing.js`
-- `src/weave/SchemaRenderer.jsx`
-- `src/theme-system/theme-registry.js`
-- `src/theme-system/apply-theme.js`
-- `src/theme-system/token-keys.js`
-- `src/theme-editor/ThemeEditorPage.jsx`
-- optional `src/theme-editor/ThemePreview.jsx`
+- `src/runtime/hash-routing.js`
+- `src/runtime/SchemaRenderer.jsx`
+- `src/core/themes/theme-registry.js`
+- `src/core/themes/apply-theme.js`
+- `src/core/themes/token-keys.js`
+- `src/tools/theme-editor/ThemeEditorPage.jsx`
+- optional `src/tools/theme-editor/ThemePreview.jsx`
 - optional `src/scss-core/theme-editor.scss`
 - `README.md`
 

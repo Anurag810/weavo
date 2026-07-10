@@ -7,7 +7,7 @@ import {
   useSensor,
   useSensors,
 } from "@dnd-kit/core";
-import { validateSchema } from "../schema-renderer/renderer.jsx";
+import { validateSchema } from "../../core/renderer/renderer.jsx";
 import { BuilderProvider, useBuilder } from "./BuilderProvider.jsx";
 import { ComponentPalette } from "./ComponentPalette.jsx";
 import { BuilderCanvas } from "./BuilderCanvas.jsx";
