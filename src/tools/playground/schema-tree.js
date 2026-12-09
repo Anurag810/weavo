@@ -606,16 +606,30 @@ export function moveNode(rootNodes, nodeId, containerId = ROOT_ID, index = null)
     return rootNodes;
   }
 
+  const sourceList = getChildList(next, containerId);
+  const fromIndex = sourceList ? sourceList.findIndex((node) => node.id === nodeId) : -1;
+
   const removed = removeNode(next, nodeId);
   if (!removed) return rootNodes;
 
   const list = getChildList(next, containerId);
   if (!list) return rootNodes;
 
-  if (index == null || index < 0 || index > list.length) {
+  // Drop indexes are taken before removal. Moving downward in the same list
+  // shifts every later sibling left by one, so the insert index must follow.
+  let insertAt = index;
+  if (fromIndex >= 0 && insertAt != null && fromIndex < insertAt) {
+    insertAt -= 1;
+  }
+
+  if (fromIndex >= 0 && insertAt === fromIndex) {
+    return rootNodes;
+  }
+
+  if (insertAt == null || insertAt < 0 || insertAt > list.length) {
     list.push(removed);
   } else {
-    list.splice(index, 0, removed);
+    list.splice(insertAt, 0, removed);
   }
   return next;
 }

@@ -217,7 +217,7 @@ Server (`src/server.js` → `src/server/weave-store.js::saveSchema`):
 
 Client helper: `saveSchema(weaveId, { schemaId, title, schema })` in `src/runtime/fetchWeave.js`.
 
-> The Express server (`npm run serve`) must be running. After a save, reload the app to pick up the new schema, then open `#/{schema-id}`.
+> The Express server (`npm run serve`) must be running. After a save, the playground reloads the active weave so the new schema shows up in **Load schema…** without a full page reload. Open `#/{weaveId}/{schemaId}` to view it as a page.
 
 ### Load
 
@@ -270,8 +270,9 @@ Select any cell on the canvas and edit **Text content** in Properties. Header ce
 
 ## Known limitations / next steps
 
-- **No live weave refresh after save** — reload to see a newly saved schema in routing.
-- **No undo/redo** or node duplication yet.
-- **No file import/export** (only server save/load).
-- **Reorder within a container** uses remove-then-insert, which can be off by one when moving downward in the same list; cross-container moves and palette adds are exact.
+- **Live weave refresh after save** — `reloadWeave()` refetches the resolved weave into the playground.
+- **Child schemas** — check **Child schema**, optionally pick **Attach to** a page. Save writes `isChild` / `parent` and inserts a `SchemaRef` on that page (ahead of `shared-footer` when present).
+- **Undo / redo** — toolbar buttons, Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z, and Ctrl/Cmd+Y. Selection changes are not history entries. Node duplication is still missing.
+- **Import / export** — **Export** downloads `{schema-id}.schema.json`. **Import** reads a `.json` file, validates it, and loads it onto the canvas. A slug filename fills the schema id.
+- **Reorder within a container** adjusts the insert index when a node moves downward in the same list. A drop that lands on the same slot is a no-op.
 - Auth is not enforced on Save (dev-friendly); gate behind `isLoggedIn` from `WeaveProvider` if needed.

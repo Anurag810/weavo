@@ -54,11 +54,11 @@ export async function fetchSchema(weaveId, schemaId) {
  * Save (create or overwrite) a schema in a weave. The server writes
  * `{schemaId}.schema.json` and registers it in the weave manifest.
  */
-export async function saveSchema(weaveId, { schemaId, title, schema }) {
+export async function saveSchema(weaveId, { schemaId, title, schema, isChild = false, parent = null }) {
   const response = await fetch(apiUrl(`/api/weavo.weave/${encodeURIComponent(weaveId)}/schema`), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ schemaId, title, schema }),
+    body: JSON.stringify({ schemaId, title, schema, isChild, parent }),
   });
 
   const body = await response.json().catch(() => ({}));

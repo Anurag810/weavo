@@ -13,7 +13,12 @@
     "preview": "vite preview",
     "serve": "nodemon src/server.js",
     "test": "nodemon src/tests/index.js",
-    "weavo setup-requirements": "cargo build --release && wasm-pack build --target web"
+    "weavo setup-requirements": "cargo build --release && wasm-pack build --target web",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "node bin/weavo.js migrate up",
+    "db:status": "node bin/weavo.js migrate status",
+    "db:seed": "node bin/weavo.js seed"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -25,6 +30,7 @@
     "immer": "^11.1.9",
     "lucide-react": "^0.542.0",
     "ollama": "^0.5.0",
+    "pg": "^8.16.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },

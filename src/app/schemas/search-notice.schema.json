@@ -1,0 +1,49 @@
+{
+  "type": "Modal",
+  "props": {
+    "defaultOpen": true,
+    "size": "md",
+    "speed": "normal"
+  },
+  "children": [
+    {
+      "type": "Modal.Header",
+      "children": "AI Assistance Coming Soon"
+    },
+    {
+      "type": "Modal.Body",
+      "children": "Weavo AI assistance will be available soon. The chat interface below is a preview — full Ollama integration is planned for the v0.3 release."
+    },
+    {
+      "type": "Modal.Footer",
+      "children": [
+        {
+          "type": "Button",
+          "props": {
+            "label": "Browse Components",
+            "variant": "primary",
+            "listeners": {
+              "onClick": {
+                "handler": "loadSchema",
+                "schema": "components"
+              }
+            }
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "label": "Back to Home",
+            "variant": "secondary",
+            "listeners": {
+              "onClick": {
+                "handler": "loadSchema",
+                "schema": "landing"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

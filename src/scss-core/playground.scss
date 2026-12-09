@@ -30,6 +30,14 @@
   margin-left: auto;
 }
 
+.weavo-pg-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}
+
 .weavo-pg-brand {
   font-weight: var(--font-weight-bold);
   font-size: var(--font-lg);

@@ -17,6 +17,7 @@ import { JsonPanel } from "./JsonPanel.jsx";
 import { DataSourcePanel } from "./DataSourcePanel.jsx";
 import { DataSourceProvider } from "./DataSourceProvider.jsx";
 import { PlaygroundToolbar } from "./PlaygroundToolbar.jsx";
+import { playgroundHistoryShortcut } from "./builder-history.js";
 import { ROOT_ID, getCatalogEntry, treeToSchema } from "./schema-tree.js";
 
 function resolveTarget(overData) {
@@ -58,7 +59,7 @@ function ValidationPanel({ result }) {
 }
 
 function PlaygroundInner() {
-  const { nodes, addNode, moveNode, selectedId } = useBuilder();
+  const { nodes, addNode, moveNode, selectedId, undo, redo } = useBuilder();
   const [activeLabel, setActiveLabel] = useState(null);
   const [view, setView] = useState("preview");
   const prevSelected = useRef(null);
@@ -69,6 +70,19 @@ function PlaygroundInner() {
     }
     prevSelected.current = selectedId;
   }, [selectedId]);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      const action = playgroundHistoryShortcut(event);
+      if (!action) return;
+      event.preventDefault();
+      if (action === "redo") redo();
+      else undo();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [undo, redo]);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } })

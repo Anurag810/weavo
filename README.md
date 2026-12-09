@@ -38,7 +38,7 @@ Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **Weav
 | **Landing page**           | Done    | Thin parent + child sections (`landing-hero`, `landing-faq`, …); shared topbar/footer     |
 | **Component library page** | Done    | Thin parent + section children; `fixture: true` for Theme Editor preview                  |
 | **Child schemas**          | Done    | `SchemaRef` composition; `isChild` / optional `parent`; shared children (`shared-topbar`) |
-| **AI assistant page**      | Done    | `search.schema.json` — chat UI preview page (still monolithic; split optional)            |
+| **AI assistant page**      | Done    | Thin parent + children (`search-hero`, `search-chat`, `search-notice`, …)     |
 | **Dev console events**     | Planned | `weavo.on` / debug logging — deferred                                                     |
 
 
@@ -71,27 +71,169 @@ A full-stack, dynamic UI framework with the following goals:
 
 ---
 
-## Quick Start
+## Installation
+
+> These steps reflect the **current** early-stage setup. They will be updated as the CLI matures (`weavo create-app`, `weavo migrate`, npm publishing, etc.).
+
+### Prerequisites
+
+| Requirement | Notes |
+| ----------- | ----- |
+| **Node.js** | 18+ recommended (20+ tested with Vite 7) |
+| **Package manager** | npm, pnpm, or yarn — the `weavo dev` CLI invokes `pnpm` internally |
+| **Express backend** | Required at dev time — the frontend loads `weavo.app.json`, weaves, and schemas via `/api/*` |
+| **Rust + wasm-pack** | Optional — only if you work on the `.wv` compiler (`weavo setup-requirements`) |
+| **Ollama** | Optional — powers the AI assistant preview page (`#/dev/search`) |
+
+### 1. Clone and install (this repo)
 
 ```bash
 git clone https://github.com/Anurag810/weavo.git
 cd weavo
-npm install   # or pnpm install
-
-npm run dev   # http://localhost:5173
+npm install   # or: pnpm install
 ```
 
-Production build:
+### 2. Start development
 
-```bash
-npm run build   # output → dist/
-```
+Run **both** processes — Vite proxies `/api` to the Express server on port 3000.
 
-Optional — start the Express backend (Ollama AI):
+**Terminal 1 — API server**
 
 ```bash
 npm run serve   # http://localhost:3000
 ```
+
+**Terminal 2 — Vite dev server**
+
+```bash
+npm run dev     # http://localhost:5173
+```
+
+Open [http://localhost:5173/#/dev/landing](http://localhost:5173/#/dev/landing) (default weave page).
+
+Alternatively, start the frontend via the CLI (still requires `npm run serve` in another terminal):
+
+```bash
+npx weavo dev
+```
+
+### 3. Verify
+
+```bash
+curl http://localhost:3000/api/weavo.ping
+# → {"message":"pong"}
+```
+
+| URL | What you should see |
+| --- | ------------------- |
+| `http://localhost:5173/#/dev/landing` | Landing page (default) |
+| `http://localhost:5173/#/dev/components` | Component library |
+| `http://localhost:5173/#/playground` | Drag-and-drop builder |
+| `http://localhost:5173/#/theme-editor` | Theme editor |
+
+Playground schema saves and weave loading require the API server to be running.
+
+### 4. Production build
+
+```bash
+npm run build     # output → dist/
+npm run preview   # optional — smoke-test the production bundle
+```
+
+The static `dist/` bundle still expects a running API (or `VITE_API_URL` pointing at one) for weave/schema data. A fully static deployment path is planned.
+
+### 5. Optional — Rust / WASM toolchain
+
+Only needed for `.wv` DSL compiler work — **not** required for the schema renderer, playground, or theme editor:
+
+```bash
+npx weavo setup-requirements
+# or: npm run weavo setup-requirements
+```
+
+### Using Weavo in another app
+
+Weavo is **not published to npm** yet (`package.json` is `"private": true`). Until `weavo create-app` and a consumer package ship, use one of these approaches:
+
+#### Option A — Fork this repo (recommended today)
+
+Treat `src/app/` as your product’s data layer and keep framework code in the same monorepo (how this repo dogfoods Weavo):
+
+```
+src/app/
+├── weavo.app.json          # deployment config — lists weaves
+├── weaves/*.weave.json     # weave manifests (schema registry per workspace)
+└── schemas/*.schema.json   # page trees + child fragments (SchemaRef)
+```
+
+1. Fork or clone [weavo](https://github.com/Anurag810/weavo).
+2. Replace manifests and schemas under `src/app/` with your app’s pages.
+3. Set `defaultWeave` in `weavo.app.json` to your primary weave.
+4. Run `npm run serve` + `npm run dev` as above.
+
+See [framework-architecture.md](./framework-architecture.md) for the framework vs consumer-app split.
+
+#### Option B — Embed framework code in an existing React app
+
+Copy (or add as a git submodule) these folders into a Vite + React project:
+
+| Folder | Purpose |
+| ------ | ------- |
+| `src/core/` | Renderer, themes, event listeners |
+| `src/runtime/` | Boot, hash routing, `WeavoAppProvider`, `WeaveProvider` |
+| `src/components/` | `ComponentMap` React library |
+| `src/scss-core/` | CSS-variable tokens and component styles |
+| `src/tools/` | Optional — playground (`#/playground`) and theme editor (`#/theme-editor`) |
+
+Wire a root similar to `src/App.jsx`:
+
+```jsx
+import { WeavoAppProvider, WeaveProvider, SchemaRenderer } from "./runtime";
+import { ThemeProvider } from "./core/themes";
+import "./scss-core/app.scss";
+```
+
+Point Vite’s dev proxy at your Weavo API (`/api` → `http://localhost:3000`), or set `VITE_API_URL` to your backend base URL. Your app data still lives under an `app/` directory served by the Express weave store (or a future DB adapter).
+
+> **Coming soon:** `weavo create-app`, installable npm package, and consumer-repo scaffolding. PostgreSQL persistence (`weavo migrate`, `weavo seed`) is available — see below.
+
+### 6. Optional — PostgreSQL persistence (Phase 2)
+
+By default Weavo reads/writes JSON under `src/app/`. To use PostgreSQL instead:
+
+**Start Postgres**
+
+```bash
+cp .env.example .env
+npm run db:up          # Docker — postgres:16 on localhost:5432
+```
+
+**Migrate and seed**
+
+```bash
+npm run db:migrate     # apply SQL migrations (audit columns + schema tables)
+npm run db:seed        # upsert weavo.app.json + weaves + schemas into DB
+```
+
+**Enable the store**
+
+In `.env`:
+
+```bash
+WEAVO_STORE=postgres   # read/write DB only
+# or
+WEAVO_STORE=dual       # read DB, write both DB + src/app/ (git source of truth)
+```
+
+Restart `npm run serve` after changing `WEAVO_STORE`.
+
+| `WEAVO_STORE` | Reads from | Writes to |
+| ------------- | ---------- | --------- |
+| `file` (default) | `src/app/` | `src/app/` |
+| `postgres` | PostgreSQL | PostgreSQL |
+| `dual` | PostgreSQL | PostgreSQL + `src/app/` |
+
+Deploy flow: `weavo migrate up` → `weavo seed` (first deploy or refresh) → `npm run serve`.
 
 ---
 
@@ -109,6 +251,9 @@ npx weavo <command>
 | `weavo setup-requirements` | Install Rust, wasm-pack, and build WebAssembly deps |
 | `weavo dev`                | Start the Vite dev server (uses pnpm)               |
 | `weavo build`              | Build the app for production                        |
+| `weavo migrate up`         | Apply pending SQL migrations to PostgreSQL          |
+| `weavo migrate status`     | List applied vs pending migrations                |
+| `weavo seed`               | Upsert `src/app/` manifests and schemas into the DB |
 
 
 ### npm scripts
@@ -123,6 +268,9 @@ npx weavo <command>
 | `npm run serve`                    | Start Express backend (`src/server.js`) |
 | `npm run test`                     | Run AI smoke test (`src/tests/`)        |
 | `npm run weavo setup-requirements` | Same as `weavo setup-requirements`      |
+| `npm run db:up`                    | Start PostgreSQL via Docker Compose     |
+| `npm run db:migrate`               | Same as `weavo migrate up`              |
+| `npm run db:seed`                  | Same as `weavo seed`                    |
 
 
 ---
@@ -132,11 +280,16 @@ npx weavo <command>
 ```
 weavo/
 ├── bin/weavo.js              # CLI entry point
+├── docker-compose.yml        # Local PostgreSQL (Phase 2)
+├── .env.example              # DATABASE_URL, WEAVO_STORE
 ├── Cargo.toml                # Rust/WASM compiler config (source not yet implemented)
 ├── src/
 │   ├── App.jsx               # Loads app weave + renders via SchemaRenderer
 │   ├── main.jsx              # React bootstrap
 │   ├── server.js             # Express backend (AI endpoints)
+│   ├── server/
+│   │   ├── store/            # file | postgres | dual store adapter
+│   │   └── db/               # migrations, seed, pg client
 │   ├── scss-core/            # CSS-variable tokens + component styles
 │   │   ├── _variables.scss   # Shared + component tokens
 │   │   ├── themes/           # _light.scss, _dark.scss color palettes
@@ -392,7 +545,7 @@ Located in `src/app/`:
 | `schemas/components-*.schema.json` | Components section children |
 | `schemas/shared-topbar.schema.json` | Shared chrome child (no `parent`) |
 | `schemas/shared-footer.schema.json` | Shared chrome child (no `parent`) |
-| `schemas/search.schema.json` | AI assistant page (monolithic for now) |
+| `schemas/search.schema.json` | AI assistant page (parent of `search-*` children) |
 | `schemas/schema.wv` | Custom DSL sample for future Rust/WASM parser |
 
 
@@ -672,7 +825,9 @@ Express server at `src/server.js` (port 3000).
 - [x] `loadWeave` listener for cross-weave navigation
 - [x] Folder layout: `src/app/`, `src/core/`, `src/runtime/`, `src/tools/`
 - [x] Child schemas (`SchemaRef`, `isChild`, optional `parent`, shared chrome)
-- [ ] Import / export files, undo/redo
+- [x] Playground undo/redo (toolbar + Ctrl/Cmd+Z)
+- [x] Export the current playground schema as `.schema.json`
+- [x] Import a `.schema.json` file into the playground
 - [ ] Playground UX for creating/attaching child schemas
 
 ### Miscellaneous
@@ -694,16 +849,12 @@ Express server at `src/server.js` (port 3000).
 2. **Rust compiler** — `Cargo.toml` exists but no `.rs` source files yet
 3. **Tests** — only a manual AI smoke test
 4. **Two-way binding** — `model: "chat.input"` not wired; templates are read-only
-5. **Playground polish** — no undo/redo, file import/export, live weave refresh after save, or child-schema authoring UX
-6. **Persistence (Phase 2)** — PostgreSQL + JSONB, audit columns, `weavo migrate` (planned; child schemas first so rows stay small)
+5. **Playground polish** — undo/redo, schema export, and schema import are in the toolbar
+6. **Persistence (Phase 2)** — PostgreSQL + JSONB store adapter, `weavo migrate`, `weavo seed`, dual-write; theme DB storage not started
 
 **Suggested next work:**
 
-1. Commit child-schema work; smoke-test `#/dev/landing`, `#/dev/components`, `#/theme-editor`
-2. Phase 2 persistence (store adapter → Postgres → migrate CLI)
-3. Live weave refresh after Playground save
-4. Playground UX for creating/attaching child schemas (after Phase 2)
-5. Optional: split `search.schema.json` the same way as landing/components
+1. Commit Phase 2 persistence work; smoke-test file + postgres + dual modes
 
 ---
 

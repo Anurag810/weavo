@@ -1,0 +1,103 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "chat"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Chat Preview"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "The assistant interface is wired and ready — backend integration is landing in a future release."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column",
+        "style": {
+          "maxWidth": "720px",
+          "margin": "0 auto",
+          "width": "100%"
+        }
+      },
+      "children": [
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Weavo AI Assistant"
+            },
+            {
+              "type": "Card.Body",
+              "children": [
+                {
+                  "type": "p",
+                  "props": {
+                    "style": {
+                      "margin": "0 0 var(--spacing-sm)",
+                      "color": "var(--color-text-secondary)",
+                      "fontSize": "var(--font-sm)"
+                    }
+                  },
+                  "children": "Welcome. When AI assistance launches, you will be able to ask questions or describe what you would like to build with Weavo."
+                },
+                {
+                  "type": "List",
+                  "children": [
+                    {
+                      "type": "ListItem",
+                      "children": "Explain how schema listeners work"
+                    },
+                    {
+                      "type": "ListItem",
+                      "children": "Generate a Card layout from a description"
+                    },
+                    {
+                      "type": "ListItem",
+                      "children": "Suggest component variants for your use case"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row",
+            "gap": "var(--spacing-sm)"
+          },
+          "children": [
+            {
+              "type": "Input",
+              "props": {
+                "placeholder": "Ask Weavo AI… (available soon)",
+                "disabled": true
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Send",
+                "variant": "primary",
+                "disabled": true
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

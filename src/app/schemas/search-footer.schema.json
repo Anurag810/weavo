@@ -1,0 +1,42 @@
+{
+  "type": "Footer",
+  "props": {
+    "className": "weavo-landing-footer"
+  },
+  "children": [
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-footer-links",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "a",
+          "props": {
+            "href": "#/dev/landing"
+          },
+          "children": "Landing"
+        },
+        {
+          "type": "a",
+          "props": {
+            "href": "#/dev/components"
+          },
+          "children": "Components"
+        },
+        {
+          "type": "a",
+          "props": {
+            "href": "https://github.com/Anurag810/weavo"
+          },
+          "children": "GitHub"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "children": "© 2026 Weavo AI Assistant — Built with schema-driven design"
+    }
+  ]
+}

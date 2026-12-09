@@ -127,6 +127,42 @@
     "search": {
       "title": "AI Assistant",
       "file": "schemas/search.schema.json"
+    },
+    "search-topbar": {
+      "title": "Search Topbar",
+      "file": "schemas/search-topbar.schema.json",
+      "isChild": true,
+      "parent": "search"
+    },
+    "search-hero": {
+      "title": "Search Hero",
+      "file": "schemas/search-hero.schema.json",
+      "isChild": true,
+      "parent": "search"
+    },
+    "search-chat": {
+      "title": "Search Chat",
+      "file": "schemas/search-chat.schema.json",
+      "isChild": true,
+      "parent": "search"
+    },
+    "search-next": {
+      "title": "Search What's Next",
+      "file": "schemas/search-next.schema.json",
+      "isChild": true,
+      "parent": "search"
+    },
+    "search-footer": {
+      "title": "Search Footer",
+      "file": "schemas/search-footer.schema.json",
+      "isChild": true,
+      "parent": "search"
+    },
+    "search-notice": {
+      "title": "Search Notice",
+      "file": "schemas/search-notice.schema.json",
+      "isChild": true,
+      "parent": "search"
     }
   }
 }

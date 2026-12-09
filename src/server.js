@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import { loadEnvFile } from "./server/load-env.js";
 import {
   getAllWeaves,
   getWeaveById,
@@ -8,6 +9,8 @@ import {
   getWeavoApp,
   saveSchema,
 } from "./server/weave-store.js";
+
+loadEnvFile();
 
 const app = express();
 const port = 3000;
@@ -70,14 +73,20 @@ app.get("/api/weavo.weave/:weaveId/resolved", async (req, res) => {
 /** Create or overwrite a schema in a weave (Playground save). */
 app.post("/api/weavo.weave/:weaveId/schema", async (req, res) => {
   try {
-    const { schemaId, title, schema } = req.body ?? {};
+    const { schemaId, title, schema, isChild, parent } = req.body ?? {};
 
     const manifest = await getWeaveById(req.params.weaveId);
     if (!manifest) {
       return res.status(404).send({ message: "Weave not found" });
     }
 
-    const data = await saveSchema(req.params.weaveId, { schemaId, title, schema });
+    const data = await saveSchema(req.params.weaveId, {
+      schemaId,
+      title,
+      schema,
+      isChild: isChild === true,
+      parent: parent || null,
+    });
     res.status(200).send({ message: "Schema saved successfully", data });
   } catch (error) {
     res.status(400).send({ message: error.message });
