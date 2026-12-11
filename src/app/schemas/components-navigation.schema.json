@@ -1,0 +1,137 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "navigation"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Navigation & Structure"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Tabs, accordions, and lists for organizing dense UI content."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Tabs",
+          "children": [
+            {
+              "type": "Tabs.TabList",
+              "children": [
+                {
+                  "type": "Tabs.Tab",
+                  "children": "Buttons"
+                },
+                {
+                  "type": "Tabs.Tab",
+                  "children": "Forms"
+                },
+                {
+                  "type": "Tabs.Tab",
+                  "children": "Layout"
+                }
+              ]
+            },
+            {
+              "type": "Tabs.TabPanel",
+              "children": "Button supports primary, secondary, and default variants with sm, md, and lg sizes. Bind actions via schema listeners."
+            },
+            {
+              "type": "Tabs.TabPanel",
+              "children": "Input and RadioGroup components cover text entry and single-choice selection. Wire onChange to setTheme or custom handlers."
+            },
+            {
+              "type": "Tabs.TabPanel",
+              "children": "Page, Main, Section, Container, Header, Footer, Sidebar, and Navbar compose full application shells from JSON."
+            }
+          ]
+        },
+        {
+          "type": "Accordion",
+          "props": {
+            "allowMultiple": true,
+            "defaultIndex": [
+              0
+            ]
+          },
+          "children": [
+            {
+              "type": "Accordion.Item",
+              "children": [
+                {
+                  "type": "Accordion.Header",
+                  "children": "How do compound components work?"
+                },
+                {
+                  "type": "Accordion.Panel",
+                  "children": "Use dotted types in schema — Card.Header, Tabs.TabPanel, Modal.Footer — mapped in ComponentMap."
+                }
+              ]
+            },
+            {
+              "type": "Accordion.Item",
+              "children": [
+                {
+                  "type": "Accordion.Header",
+                  "children": "Can I style components from JSON?"
+                },
+                {
+                  "type": "Accordion.Panel",
+                  "children": "Pass className in props for layout utilities, or styles for inline CSS. Prefer design tokens via CSS variables."
+                }
+              ]
+            },
+            {
+              "type": "Accordion.Item",
+              "children": [
+                {
+                  "type": "Accordion.Header",
+                  "children": "Are components accessible?"
+                },
+                {
+                  "type": "Accordion.Panel",
+                  "children": "Modal supports Escape and overlay dismiss. Accordion uses aria-expanded. Radio groups use native inputs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "List",
+          "children": [
+            {
+              "type": "ListItem",
+              "children": "Schema-driven rendering with recursive children"
+            },
+            {
+              "type": "ListItem",
+              "children": "Runtime light and dark theme switching"
+            },
+            {
+              "type": "ListItem",
+              "children": "Weave routing across multiple page schemas"
+            },
+            {
+              "type": "ListItem",
+              "children": "Express + WeavoAI integration ready"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

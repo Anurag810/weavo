@@ -1,0 +1,52 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "inputs"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Inputs"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Accessible text fields styled with shared focus rings and placeholder tokens."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "Input",
+          "props": {
+            "placeholder": "Search components…",
+            "type": "search"
+          }
+        },
+        {
+          "type": "Input",
+          "props": {
+            "placeholder": "you@company.com",
+            "type": "email"
+          }
+        },
+        {
+          "type": "Input",
+          "props": {
+            "placeholder": "Enter a value"
+          }
+        }
+      ]
+    }
+  ]
+}

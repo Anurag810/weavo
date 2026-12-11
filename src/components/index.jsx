@@ -24,8 +24,15 @@ export {
     List,
     ListItem,
     Radio,
-    RadioGroup
+    RadioGroup,
+    Table,
+    Panel,
+    Field,
+    ColorInput,
 } from './ui';
+
+// preview (tool/runtime — not part of page ComponentMap)
+export { PreviewContext, usePreviewContext, PreviewBoundary, SchemaPreview } from './preview';
        
 // ComponentMap
 import * as Layouts from './layouts';
@@ -45,7 +52,11 @@ export const ComponentMap = {
   "Accordion.Panel": UI.Accordion.Panel,
   "Modal.Header": UI.Modal.Header,
   "Modal.Body": UI.Modal.Body,
-  "Modal.Footer": UI.Modal.Footer
+  "Modal.Footer": UI.Modal.Footer,
+  "Table.Header": UI.Table.Header,
+  "Table.Row": UI.Table.Row,
+  "Table.Footer": UI.Table.Footer,
+  "Table.Cell": UI.Table.Cell
 };
 
 

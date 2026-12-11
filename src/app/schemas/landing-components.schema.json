@@ -1,0 +1,177 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "components"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Component Showcase"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Every component is theme-aware and schema-compatible."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Button",
+              "props": {
+                "label": "Primary",
+                "variant": "primary"
+              },
+              "listeners": {
+                "onClick": {
+                  "handler": "callAPI"
+                }
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Secondary",
+                "variant": "secondary"
+              },
+              "listeners": {
+                "onClick": {
+                  "handler": "openModal",
+                  "header": "How is weavo Framework doing?",
+                  "body": "Weavo Framework is a great framework for building web applications. It is a modern framework that is easy to use and has a lot of features. It is a great framework for building web applications. It is a modern framework that is easy to use and has a lot of features. It is a great framework for building web applications. It is a modern framework that is easy to use and has a lot of features.",
+                  "footer": [
+                    {
+                      "type": "Button",
+                      "props": {
+                        "label": "Close",
+                        "variant": "secondary"
+                      },
+                      "listeners": {
+                        "onClick": {
+                          "handler": "closeModal"
+                        }
+                      }
+                    },
+                    {
+                      "type": "Button",
+                      "props": {
+                        "label": "Submit",
+                        "variant": "primary"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Outline",
+                "variant": "default"
+              }
+            },
+            {
+              "type": "Input",
+              "props": {
+                "placeholder": "Search the docs…"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Section",
+              "props": {
+                "direction": "column"
+              },
+              "children": [
+                "Rendering schema",
+                {
+                  "type": "Spinner",
+                  "props": {
+                    "className": "weavo-spinner md primary"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Section",
+              "props": {
+                "direction": "column"
+              },
+              "children": [
+                "Playground — drag-and-drop builder",
+                {
+                  "type": "ProgressBar",
+                  "props": {
+                    "value": 55,
+                    "size": "md",
+                    "variant": "primary",
+                    "speed": "fast"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Section",
+              "props": {
+                "direction": "column"
+              },
+              "children": [
+                "Theme editor — custom tokens",
+                {
+                  "type": "ProgressBar",
+                  "props": {
+                    "value": 60,
+                    "size": "md",
+                    "variant": "success",
+                    "speed": "slow"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "Section",
+              "props": {
+                "direction": "column"
+              },
+              "children": [
+                "Schema engine — validation & weaves",
+                {
+                  "type": "ProgressBar",
+                  "props": {
+                    "value": 95,
+                    "size": "md",
+                    "variant": "success",
+                    "speed": "slow"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

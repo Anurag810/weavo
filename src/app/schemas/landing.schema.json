@@ -1,0 +1,70 @@
+{
+  "type": "Page",
+  "children": [
+    {
+      "type": "Main",
+      "children": [
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "shared-topbar"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-hero"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-features"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-how"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-schema"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-components"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-roadmap"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-docs"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "landing-faq"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "shared-footer"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -704,3 +704,181 @@
     color: var(--color-text);
   }
 }
+
+// ---------------- Table ----------------
+.weavo-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.weavo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-sm);
+  color: var(--color-text);
+
+  th,
+  td {
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+
+  th {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-muted);
+    white-space: nowrap;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--color-bg-muted);
+  }
+
+  tbody tr:hover {
+    background: var(--color-primary-subtle);
+  }
+
+  tfoot td {
+    font-weight: var(--font-weight-medium);
+    background: var(--color-bg-muted);
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .weavo-table {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tfoot {
+      display: block;
+    }
+
+    tbody tr,
+    tfoot tr {
+      display: block;
+      margin-bottom: var(--spacing-md);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-bg-elevated);
+    }
+
+    tbody tr:nth-child(even),
+    tfoot tr {
+      background: var(--color-bg-elevated);
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      border-bottom: 1px solid var(--border-light);
+
+      &::before {
+        content: attr(data-label);
+        font-weight: var(--font-weight-semibold);
+        color: var(--color-text-muted);
+        flex-shrink: 0;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+/* ================== Panels & forms (tools + schema) ================== */
+.weavo-panel-title {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--font-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.weavo-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.weavo-field-label {
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-transform: capitalize;
+}
+
+.weavo-field-input {
+  height: 36px;
+  padding: 0 var(--spacing-sm);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--color-text);
+  font-size: var(--font-sm);
+  font-family: var(--font-family);
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-focus);
+  }
+}
+
+.weavo-color-input-row {
+  display: flex;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.weavo-color-swatch {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  background: transparent;
+}
+
+/* ================== Schema preview ================== */
+.weavo-schema-preview-surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.weavo-schema-preview-surface--framed {
+  margin-top: var(--spacing-sm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  min-height: 200px;
+  overflow: auto;
+}
+
+.weavo-schema-preview-empty {
+  padding: var(--spacing-lg);
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-sm);
+}
+
+.weavo-schema-preview-error {
+  padding: var(--spacing-md);
+  color: var(--color-danger);
+  background: var(--color-danger-subtle);
+  font-size: var(--font-sm);
+}

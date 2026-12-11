@@ -1,0 +1,56 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Core Modules"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Three pillars that power the framework — each independently useful, better together."
+    },
+    {
+      "type": "Tabs",
+      "children": [
+        {
+          "type": "Tabs.TabList",
+          "children": [
+            {
+              "type": "Tabs.Tab",
+              "children": "scss-core/"
+            },
+            {
+              "type": "Tabs.Tab",
+              "children": "components/"
+            },
+            {
+              "type": "Tabs.Tab",
+              "children": "schema-renderer/"
+            }
+          ]
+        },
+        {
+          "type": "Tabs.TabPanel",
+          "children": "Accepts external theme tokens via CSS variables or config. Default and user-defined themes with full override support. Utility classes for spacing, typography, and border-radius."
+        },
+        {
+          "type": "Tabs.TabPanel",
+          "children": "React + SCSS components with variant and size props. Layout primitives (Page, Header, Sidebar, Navbar) and UI elements (Button, Card, Modal, Tabs, Accordion, and more)."
+        },
+        {
+          "type": "Tabs.TabPanel",
+          "children": "Recursive JSON → React engine. Maps type strings to ComponentMap entries. Supports nested children, inline styles, and event listeners."
+        }
+      ]
+    }
+  ]
+}

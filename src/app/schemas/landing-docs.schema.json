@@ -1,0 +1,59 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "docs"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Quick Start"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Install dependencies, start the dev server, and begin building with schemas."
+    },
+    {
+      "type": "pre",
+      "props": {
+        "className": "weavo-landing-code"
+      },
+      "children": "# Clone & install\nnpm install\n\n# Start development\nnpx weavo dev\n# → http://localhost:5173\n\n# Build for production\nnpx weavo build"
+    },
+    {
+      "type": "Section",
+      "props": {
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "Button",
+          "props": {
+            "label": "npm install",
+            "variant": "primary"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "label": "npx weavo dev",
+            "variant": "secondary"
+          }
+        },
+        {
+          "type": "Button",
+          "props": {
+            "label": "npx weavo build",
+            "variant": "default"
+          }
+        }
+      ]
+    }
+  ]
+}

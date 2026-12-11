@@ -1,0 +1,76 @@
+{
+  "type": "Page",
+  "children": [
+    {
+      "type": "Main",
+      "children": [
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "shared-topbar"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-hero"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-buttons"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-inputs"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-cards"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-feedback"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-navigation"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-forms"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-tables"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "components-overlays"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "shared-footer"
+          }
+        }
+      ]
+    }
+  ]
+}

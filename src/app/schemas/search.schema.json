@@ -1,0 +1,46 @@
+{
+  "type": "Page",
+  "children": [
+    {
+      "type": "Main",
+      "children": [
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "search-topbar"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "search-hero"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "search-chat"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "search-next"
+          }
+        },
+        {
+          "type": "SchemaRef",
+          "props": {
+            "schema": "search-footer"
+          }
+        }
+      ]
+    },
+    {
+      "type": "SchemaRef",
+      "props": {
+        "schema": "search-notice"
+      }
+    }
+  ]
+}

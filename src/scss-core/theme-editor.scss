@@ -1,0 +1,134 @@
+@use "./variables.scss" as *;
+
+.weavo-te {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+.weavo-te-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.weavo-te-brand {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-lg);
+}
+
+.weavo-te-tool-link {
+  font-size: var(--font-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.weavo-te-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-left: auto;
+}
+
+.weavo-te-status {
+  flex-basis: 100%;
+  font-size: var(--font-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+
+  &-info { color: var(--color-text-secondary); }
+  &-success { color: var(--color-success); background: var(--color-success-subtle); }
+  &-error { color: var(--color-danger); background: var(--color-danger-subtle); }
+}
+
+.weavo-te-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  min-height: 0;
+}
+
+.weavo-te-form {
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-light);
+  background: var(--color-bg-elevated);
+}
+
+.weavo-te-preview {
+  padding: var(--spacing-md);
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.weavo-te-form-panel {
+  margin-bottom: 0;
+}
+
+.weavo-te-hint {
+  margin: 0 0 var(--spacing-md);
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.weavo-te-token-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.weavo-te-group-label {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.weavo-te-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-lg);
+}
+
+.weavo-te-import-btn {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.weavo-te-apply-builtins {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--border-light);
+}
+
+.weavo-te-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .weavo-te-body {
+    grid-template-columns: 1fr;
+  }
+
+  .weavo-te-form {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+}

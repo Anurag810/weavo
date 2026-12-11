@@ -1,0 +1,29 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Schema-Driven by Design"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "This entire landing page is rendered from a JSON schema — the same format your apps will use."
+    },
+    {
+      "type": "pre",
+      "props": {
+        "className": "weavo-landing-code"
+      },
+      "children": "{\n  \"type\": \"Button\",\n  \"props\": {\n    \"label\": \"Submit\",\n    \"variant\": \"primary\"\n  },\n  \"styles\": {\n    \"padding\": \"16px\",\n    \"color\": \"var(--color-primary)\"\n  }\n}"
+    }
+  ]
+}

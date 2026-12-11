@@ -1,0 +1,64 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "forms"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Forms"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Radio groups for single-choice inputs — ideal for settings, filters, and theme selection."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "p",
+          "props": {
+            "style": {
+              "fontSize": "var(--font-sm)",
+              "color": "var(--color-text-secondary)"
+            }
+          },
+          "children": "Preferred notification channel"
+        },
+        {
+          "type": "RadioGroup",
+          "props": {
+            "name": "notify",
+            "direction": "row",
+            "defaultValue": "email",
+            "options": [
+              {
+                "label": "Email",
+                "value": "email"
+              },
+              {
+                "label": "SMS",
+                "value": "sms"
+              },
+              {
+                "label": "Push",
+                "value": "push"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

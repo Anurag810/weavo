@@ -1,0 +1,178 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "feedback"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Feedback & Status"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Badges, tooltips, spinners, and progress bars for states, loading, and completion."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "primary"
+              },
+              "children": "Primary"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "success"
+              },
+              "children": "Success"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "warning"
+              },
+              "children": "Warning"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "info"
+              },
+              "children": "Info"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "danger"
+              },
+              "children": "Danger"
+            },
+            {
+              "type": "Tooltip",
+              "props": {
+                "content": "Schema-compatible tooltip"
+              },
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "primary"
+                  },
+                  "children": [
+                    {
+                      "type": "Icon",
+                      "props": {
+                        "name": "Bell",
+                        "size": 14,
+                        "iconColor": "var(--color-primary)"
+                      }
+                    },
+                    " Alerts"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Spinner",
+              "props": {
+                "className": "weavo-spinner sm primary fast"
+              }
+            },
+            {
+              "type": "Spinner",
+              "props": {
+                "className": "weavo-spinner md success"
+              }
+            },
+            {
+              "type": "Spinner",
+              "props": {
+                "className": "weavo-spinner lg warning slow"
+              }
+            },
+            {
+              "type": "Spinner",
+              "props": {
+                "className": "weavo-spinner md info"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "direction": "column"
+          },
+          "children": [
+            {
+              "type": "p",
+              "props": {
+                "style": {
+                  "fontSize": "var(--font-sm)",
+                  "color": "var(--color-text-secondary)"
+                }
+              },
+              "children": "Upload progress — 72%"
+            },
+            {
+              "type": "ProgressBar",
+              "props": {
+                "value": 72,
+                "size": "md",
+                "variant": "primary",
+                "speed": "fast"
+              }
+            },
+            {
+              "type": "p",
+              "props": {
+                "style": {
+                  "fontSize": "var(--font-sm)",
+                  "color": "var(--color-text-secondary)"
+                }
+              },
+              "children": "Sync complete — 100%"
+            },
+            {
+              "type": "ProgressBar",
+              "props": {
+                "value": 100,
+                "size": "md",
+                "variant": "success",
+                "speed": "slow"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

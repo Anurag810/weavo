@@ -1,0 +1,222 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-hero-block",
+    "direction": "column"
+  },
+  "children": [
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-hero",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Badge",
+          "props": {
+            "variant": "primary"
+          },
+          "children": "Open Source · GPL-3.0 License"
+        },
+        {
+          "type": "h1",
+          "props": {
+            "className": "weavo-landing-title"
+          },
+          "children": "Build once. Ship everywhere."
+        },
+        {
+          "type": "p",
+          "props": {
+            "className": "weavo-landing-subtitle"
+          },
+          "children": "Weavo is a dynamic UI framework — SCSS theming, React components, and JSON schema rendering — designed for cross-platform interfaces from a single source of truth."
+        },
+        {
+          "type": "Section",
+          "props": {
+            "className": "weavo-landing-cta",
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Button",
+              "props": {
+                "label": "Quick Start",
+                "variant": "primary",
+                "size": "lg",
+                "listeners": {
+                  "onClick": {
+                    "handler": "loadSchema",
+                    "schema": "components"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Open Playground",
+                "variant": "secondary",
+                "size": "lg",
+                "listeners": {
+                  "onClick": {
+                    "handler": "navigate",
+                    "to": "#/playground"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Theme Editor",
+                "variant": "default",
+                "size": "lg",
+                "listeners": {
+                  "onClick": {
+                    "handler": "navigate",
+                    "to": "#/theme-editor"
+                  }
+                }
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Read the Docs",
+                "variant": "default",
+                "size": "lg",
+                "listeners": {
+                  "onClick": {
+                    "handler": "alert",
+                    "message": "Docs site coming soon — see README.md on GitHub for now."
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "className": "weavo-landing-open-source",
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "success"
+              },
+              "children": "Playground Live"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "info"
+              },
+              "children": "Theme Editor"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "warning"
+              },
+              "children": "26 Components"
+            },
+            {
+              "type": "Tooltip",
+              "props": {
+                "content": "JSON → React renderer is live"
+              },
+              "children": [
+                {
+                  "type": "Badge",
+                  "props": {
+                    "variant": "primary"
+                  },
+                  "children": "Schema Renderer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-stats",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "26"
+            },
+            {
+              "type": "span",
+              "children": "Components"
+            }
+          ]
+        },
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "2"
+            },
+            {
+              "type": "span",
+              "children": "Builder Tools"
+            }
+          ]
+        },
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "3"
+            },
+            {
+              "type": "span",
+              "children": "Demo Schemas"
+            }
+          ]
+        },
+        {
+          "type": "div",
+          "props": {
+            "className": "weavo-landing-stat"
+          },
+          "children": [
+            {
+              "type": "strong",
+              "children": "GPL-3.0"
+            },
+            {
+              "type": "span",
+              "children": "License"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -25,9 +25,14 @@ Full-stack dynamic UI framework: SCSS theming (CSS variables/tokens), React comp
 ## Key paths
 
 - `src/scss-core/` — theme tokens and styles
-- `src/components/` — React UI + layout components (19 total)
-- `src/schema-renderer/` — JSON → React renderer
-- `src/builder/mock-schemas/` — sample `.wv` / JSON schemas
+- `src/components/` — React UI + layout components
+- `src/core/renderer/` — JSON → React renderer (`SchemaRef` / child schemas)
+- `src/core/themes/` — ThemeProvider, apply-theme, registry
+- `src/core/events/` — schema listener registry
+- `src/runtime/` — boot, routing, WeaveProvider, API clients
+- `src/tools/playground/` — drag-and-drop builder
+- `src/tools/theme-editor/` — theme builder
+- `src/app/` — WeavoApp data (weavo.app.json, weaves/, schemas/ including child + shared fragments)
 
 ## Roadmap (from README)
 

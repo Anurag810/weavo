@@ -1,0 +1,93 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "buttons"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Buttons"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Primary actions, secondary flows, and neutral defaults — available in three sizes with variant props."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "column"
+      },
+      "children": [
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Button",
+              "props": {
+                "label": "Primary",
+                "variant": "primary"
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Secondary",
+                "variant": "secondary"
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Default",
+                "variant": "default"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Section",
+          "props": {
+            "direction": "row"
+          },
+          "children": [
+            {
+              "type": "Button",
+              "props": {
+                "label": "Small",
+                "variant": "primary",
+                "size": "sm"
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Medium",
+                "variant": "primary",
+                "size": "md"
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "label": "Large",
+                "variant": "primary",
+                "size": "lg"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "overlays"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "Overlays"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "Modal dialogs for confirmations and focused tasks. The demo modal opens on page load — press Escape or click outside to close."
+    },
+    {
+      "type": "Card",
+      "props": {
+        "className": "weavo-landing-roadmap-card"
+      },
+      "children": [
+        {
+          "type": "Card.Header",
+          "children": "Modal Component"
+        },
+        {
+          "type": "Card.Body",
+          "children": "Compound Modal with Header, Body, and Footer. Supports sm, md, and lg sizes with backdrop blur and focus-friendly close controls."
+        },
+        {
+          "type": "Card.Footer",
+          "children": [
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "success"
+              },
+              "children": "Keyboard accessible"
+            },
+            {
+              "type": "Badge",
+              "props": {
+                "variant": "info"
+              },
+              "children": "Overlay dismiss"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
