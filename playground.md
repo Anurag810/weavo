@@ -20,36 +20,38 @@ npm run dev          # http://localhost:5173
 
 Open `http://localhost:5173/#/playground`.
 
-1. Drag components from the **Palette** (left) onto the **Canvas** (center).
-2. Click a node to select it, then edit it under the **Properties** tab (right).
-3. Watch the **Preview** tab render live; inspect the generated schema under the **JSON** tab.
-4. Enter a `schema-id` and title in the toolbar, then **Save**.
-5. Reload and open `#/dev/{schema-id}` to view the saved page (must be a non-child page schema).
-
-> **Note:** Child schemas (`isChild` / `SchemaRef`) are supported at runtime for composed pages, but the Playground does not yet have UX to create or attach children. That comes after Phase 2 persistence. See [README — Child schemas](README.md#child-schemas-schemaref) and [framework-architecture.md](framework-architecture.md).
+1. Drag components from the **Palette** (left) onto the **Canvas** (center) — including **Child Fragment (`SchemaRef`)** under **Composition**.
+2. Click a node to select it, then edit it under the **Properties** tab (right). For a **Child Fragment**, pick any child schema (`isChild: true`) from the dropdown.
+3. Use **Ask Weavo AI** at the bottom of the right column to generate a new page or refine the current canvas from a plain-English prompt (requires `LLM_API_*` in `.env`).
+4. Toggle **Editor | Preview** in the top bar for a full-width live preview with **Desktop / Tablet / Mobile** viewport widths (child `SchemaRef` nodes resolve live from the active weave).
+5. Use **File ▾** to load an existing schema, import/export JSON, or clear the canvas, and **Save ▾** to set `schema-id`, title, and optional **Child schema** + parent attachment.
+6. Reload and open `#/dev/{schema-id}` to view a saved page schema.
 
 ---
 
 ## UI layout
 
 ```
-+------------------------------------------------------------------+
-| Weavo Playground   [Load v] [schema-id] [Title]   Clear | Save  |
-+----------+---------------------------+---------------------------+
-| Palette  | Canvas (nestable nodes)   | [Preview | JSON | Props] |
-| Layout   | [Section]                 |                          |
-|  Section | |  [Button: Click]  x     |   live renderNode        |
-|  Card    | |  [Input: Email]   x     |   output / JSON / fields |
-| UI       |                           |                          |
-|  Button  +---------------------------+                          |
-|  ...     | Validation: errors/warns  |                          |
-+----------+---------------------------+---------------------------+
++------------------------------------------------------------------------+
+| Weavo Playground  [Schema]   [ Editor | Preview ]   Undo Redo File ▾ Save ▾ |
++----------+---------------------------+---------------------------------+
+| Palette  | Canvas (nestable nodes)   | [Properties | JSON | Data]     |
+| Layout   | [Section]                 |                                 |
+|  Section |  [Button: Click]  x       |   inspector / JSON / data       |
+|  Card    |  [Child Fragment] x       |   (scrolls independently)       |
+| UI / ... |                           |---------------------------------|
+| Composit.|                           | Ask Weavo AI (pinned bottom)    |
+|  Child F.+---------------------------+ [ prompt input ]    [Generate]  |
+|          | Validation: errors/warns  |                                 |
++----------+---------------------------+---------------------------------+
 ```
 
-- **Palette** — components grouped into **Layout**, **UI**, and **Text**.
+- **Top bar** — **Editor | Preview** mode toggle, **Undo / Redo**, **File ▾** (Load, Import, Export, Clear), and **Save ▾** popover (`schema-id`, `Title`, `Child schema` + parent attachment).
+- **Palette** — components grouped into **Layout**, **UI**, **Tabs**, **Accordion**, **Table**, **Tools**, **Text**, and **Composition** (`Child Fragment`).
 - **Canvas** — drop, select, drag-reorder, nest into containers, and delete.
 - **Validation bar** — live results from `validateSchema`.
-- **Right panel** — tabbed: **Preview**, **JSON**, **Properties** (auto-opens when you select a node).
+- **Right panel** — tabbed: **Properties**, **JSON**, **Data**, with **Ask Weavo AI** (`PromptPanel.jsx`) pinned at the bottom on every tab.
+- **Preview mode** — full-width live preview below the top bar with **Desktop (`100%`) / Tablet (`768px`) / Mobile (`390px`)** viewport switcher.
 
 ---
 

@@ -7,6 +7,21 @@
 
 ---
 
+## Documentation
+
+All project docs in one place:
+
+| Document | What it covers |
+| -------- | -------------- |
+| [README.md](./README.md) | This page: setup, status, API, and milestones |
+| [framework-architecture.md](./framework-architecture.md) | Framework vs consumer app split, weaves, schemas, and routing |
+| [playground.md](./playground.md) | Drag-and-drop Playground: toolbar, palette, preview, child fragments, and save flow |
+| [WeavoAI.md](./WeavoAI.md) | WeavoAI plan and stages: prompt-to-schema, Gemini setup, validation, and cache |
+| [WeavoAI rules](./src/server/ai/weavo-rules.md) | Framework rules sent to the AI with every request (internal) |
+| [theme-editor-plan.md](./theme-editor-plan.md) | Theme editor plan: editing shared theme documents with live preview and portable theme assets |
+
+---
+
 ## Current Status
 
 Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **WeavoApp** (`src/app/weavo.app.json`) with a `dev` weave. Pages use `#/{weaveId}/{schemaId}` (e.g. `#/dev/landing`). Large pages are composed from **child schemas** via `SchemaRef` (shared chrome like `shared-topbar` can be reused across pages).
@@ -16,10 +31,10 @@ Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **Weav
 | ---------------------------- | -------- | ----------------------------------------------------------------------------------- |
 | **v0.1** — SCSS + components | ~98%     | CSS-variable theming, light/dark themes, 26 components, polished SCSS                    |
 | **v0.2** — Schema renderer   | ~98%     | Renderer, Weaves, hash routing, validation, templates, listeners, **SchemaRef / child schemas** |
-| **v0.3** — Backend API       | ~35%     | Express + Ollama; weave/schema save API; theme CRUD and DB not started                  |
+| **v0.3** — Backend API       | ~60%     | Express + weave/schema save API + Postgres store + WeavoAI API; theme CRUD planned      |
 | **v0.4** — CLI               | ~25%     | `dev`, `build`, `setup-requirements` only                                             |
-| **v0.5** — Docs + playground | ~55%     | Drag-and-drop playground, data source panel, theme editor; docs site not started        |
-| **v1.0** — Builder MVP       | ~50%     | Palette, canvas, props/JSON/data panels, live preview, save-to-disk schemas             |
+| **v0.5** — Docs + playground | ~70%     | Drag-and-drop playground, full-width responsive preview, WeavoAI, theme editor; docs site not started |
+| **v1.0** — Builder MVP       | ~75%     | Palette, canvas, props/JSON/data panels, Child Fragment (`SchemaRef`), WeavoAI, save API |
 
 
 ## Recent Progress
@@ -30,7 +45,8 @@ Weavo is an early-stage, schema-driven UI framework. This repo dogfoods a **Weav
 | **Theme system**           | Done    | `ThemeProvider`, light/dark + custom themes, `localStorage`, `setTheme` listener                     |
 | **Theme editor**           | Done    | `#/theme-editor` — basic tokens, live preview, save/delete, export/import `.theme.json`              |
 | **Weave system**           | Done    | `WeavoAppProvider`, `WeaveProvider`, `weavo.app.json`, `#/{weave}/{schema}` routing, `loadSchema` / `loadWeave` |
-| **Playground**             | Done    | `#/playground` — drag-and-drop builder, live preview, JSON/props/data panels, schema save API        |
+| **Playground**             | Done    | `#/playground` — drag-and-drop builder, Editor/Preview toggle (Desktop/Tablet/Mobile), Child Fragment (`SchemaRef`), File/Save menus, schema save API |
+| **WeavoAI**                | Done    | Prompt-to-schema API (`POST /api/weavo.ai/generate`, `GET /api/weavo.ai/status`), strict prop/label checks, in-memory cache, pinned Playground prompt box (`WeavoAI.md`) |
 | **Data binding**           | Partial | `{{ data.x }}` templates in renderer; Data Source panel in playground                                |
 | **Schema registry**        | Done    | Weave manifests under `src/app/weaves/`; preview refs in `src/app/schema-registry.js`                   |
 | **Event listeners**        | Done    | Root + props `listeners`; handlers: `loadSchema`, `loadWeave`, `setTheme`, `openModal`, etc.           |
@@ -83,7 +99,6 @@ A full-stack, dynamic UI framework with the following goals:
 | **Package manager** | npm, pnpm, or yarn — the `weavo dev` CLI invokes `pnpm` internally |
 | **Express backend** | Required at dev time — the frontend loads `weavo.app.json`, weaves, and schemas via `/api/*` |
 | **Rust + wasm-pack** | Optional — only if you work on the `.wv` compiler (`weavo setup-requirements`) |
-| **Ollama** | Optional — powers the AI assistant preview page (`#/dev/search`) |
 
 ### 1. Clone and install (this repo)
 
@@ -434,7 +449,7 @@ Runtime notes:
 - Renderer resolves `SchemaRef` in [`src/core/renderer/renderer.jsx`](src/core/renderer/renderer.jsx) with cycle + max-depth guards
 - Hash / `setActiveSchema` refuse children (redirect to `parent` or weave default)
 - Shared chrome today: `shared-topbar`, `shared-footer` (used by both `landing` and `components`)
-- Playground child-schema UX is deferred (after Phase 2 persistence)
+- Playground supports dragging **Child Fragment (`SchemaRef`)** onto the canvas, picking a child schema from the Properties dropdown, saving as a child schema, and resolving children in live Preview
 
 ### Switching schemas
 
@@ -734,7 +749,8 @@ Express server at `src/server.js` (port 3000).
 | Route                                      | Status  | Description                          |
 | ------------------------------------------ | ------- | ------------------------------------ |
 | `GET /api/ping`                            | Done    | Health check → `"pong"`              |
-| `GET /api/ai?message=...`                  | Done    | Ollama chat via `WeavoAI`            |
+| `GET /api/weavo.ai/status`                 | Done    | Reports whether `LLM_API_*` is configured |
+| `POST /api/weavo.ai/generate`              | Done    | WeavoAI prompt-to-schema (`WeavoAI.md`) |
 | `GET /api/weavo.weave/:weaveId`            | Done    | Weave manifest                       |
 | `GET /api/weavo.weave/:weaveId/resolved`   | Done    | Full weave with schema trees         |
 | `POST /api/weavo.weave/:weaveId/schema`    | Done    | Playground save schema               |
@@ -788,7 +804,6 @@ Express server at `src/server.js` (port 3000).
 ### v0.3 — Backend API for Theme & Schema Storage
 
 - [x] Express chosen; basic init with CORS + JSON parsing
-- [x] Ollama AI integration (`/api/ai`)
 - [x] Weave + schema save/load API (playground)
 - [ ] Theme CRUD routes
 - [ ] Database integration (MongoDB or PostgreSQL)
@@ -828,7 +843,8 @@ Express server at `src/server.js` (port 3000).
 - [x] Playground undo/redo (toolbar + Ctrl/Cmd+Z)
 - [x] Export the current playground schema as `.schema.json`
 - [x] Import a `.schema.json` file into the playground
-- [ ] Playground UX for creating/attaching child schemas
+- [x] Playground UX for creating/attaching child schemas (`Child Fragment` in palette, child-only dropdown, Save as Child schema, live Preview resolution)
+- [x] WeavoAI prompt-to-schema box in Playground (`PromptPanel.jsx`)
 
 ### Miscellaneous
 
