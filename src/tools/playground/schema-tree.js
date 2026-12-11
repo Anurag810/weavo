@@ -462,6 +462,13 @@ export const CATALOG = [
     defaultText: "Some descriptive text.",
     fields: [{ key: "className", label: "Class name", type: "text" }],
   },
+  {
+    type: "SchemaRef",
+    label: "Child Fragment",
+    group: "Composition",
+    defaultProps: { schema: "" },
+    fields: [{ key: "schema", label: "Child schema", type: "childSchema" }],
+  },
 ];
 
 const CATALOG_BY_TYPE = Object.fromEntries(CATALOG.map((entry) => [entry.type, entry]));

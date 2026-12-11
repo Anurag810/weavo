@@ -17,6 +17,7 @@ import { JsonPanel } from "./JsonPanel.jsx";
 import { DataSourcePanel } from "./DataSourcePanel.jsx";
 import { DataSourceProvider } from "./DataSourceProvider.jsx";
 import { PlaygroundToolbar } from "./PlaygroundToolbar.jsx";
+import { PromptPanel } from "./PromptPanel.jsx";
 import { playgroundHistoryShortcut } from "./builder-history.js";
 import { ROOT_ID, getCatalogEntry, treeToSchema } from "./schema-tree.js";
 
@@ -61,7 +62,8 @@ function ValidationPanel({ result }) {
 function PlaygroundInner() {
   const { nodes, addNode, moveNode, selectedId, undo, redo } = useBuilder();
   const [activeLabel, setActiveLabel] = useState(null);
-  const [view, setView] = useState("preview");
+  const [workspaceMode, setWorkspaceMode] = useState("editor");
+  const [view, setView] = useState("props");
   const prevSelected = useRef(null);
 
   useEffect(() => {
@@ -128,56 +130,58 @@ function PlaygroundInner() {
       onDragCancel={() => setActiveLabel(null)}
     >
       <div className="weavo-pg">
-        <PlaygroundToolbar schema={schema} />
+        <PlaygroundToolbar
+          schema={schema}
+          workspaceMode={workspaceMode}
+          onWorkspaceModeChange={setWorkspaceMode}
+        />
 
-        <div className="weavo-pg-body">
-          <ComponentPalette />
+        {workspaceMode === "preview" ? (
+          <PreviewPanel schema={schema} nodes={nodes} />
+        ) : (
+          <div className="weavo-pg-body">
+            <ComponentPalette />
 
-          <div className="weavo-pg-center">
-            <BuilderCanvas />
-            <ValidationPanel result={validation} />
-          </div>
-
-          <div className="weavo-pg-right">
-            <div className="weavo-pg-tabs">
-              <button
-                type="button"
-                className={`weavo-pg-tab${view === "preview" ? " is-active" : ""}`}
-                onClick={() => setView("preview")}
-              >
-                Preview
-              </button>
-              <button
-                type="button"
-                className={`weavo-pg-tab${view === "json" ? " is-active" : ""}`}
-                onClick={() => setView("json")}
-              >
-                JSON
-              </button>
-              <button
-                type="button"
-                className={`weavo-pg-tab${view === "props" ? " is-active" : ""}`}
-                onClick={() => setView("props")}
-              >
-                Properties
-              </button>
-              <button
-                type="button"
-                className={`weavo-pg-tab${view === "data" ? " is-active" : ""}`}
-                onClick={() => setView("data")}
-              >
-                Data
-              </button>
+            <div className="weavo-pg-center">
+              <BuilderCanvas />
+              <ValidationPanel result={validation} />
             </div>
 
-            <div className="weavo-pg-right-body">
-              {view === "preview" && <PreviewPanel schema={schema} nodes={nodes} />}
-              {view === "json" && <JsonPanel schema={schema} />}
-              {view === "props" && <PropsPanel />}
-              {view === "data" && <DataSourcePanel />}
+            <div className="weavo-pg-right">
+              <div className="weavo-pg-tabs">
+                <button
+                  type="button"
+                  className={`weavo-pg-tab${view === "props" ? " is-active" : ""}`}
+                  onClick={() => setView("props")}
+                >
+                  Properties
+                </button>
+                <button
+                  type="button"
+                  className={`weavo-pg-tab${view === "json" ? " is-active" : ""}`}
+                  onClick={() => setView("json")}
+                >
+                  JSON
+                </button>
+                <button
+                  type="button"
+                  className={`weavo-pg-tab${view === "data" ? " is-active" : ""}`}
+                  onClick={() => setView("data")}
+                >
+                  Data
+                </button>
+              </div>
+
+              <div className="weavo-pg-right-body">
+                {view === "props" && <PropsPanel />}
+                {view === "json" && <JsonPanel schema={schema} />}
+                {view === "data" && <DataSourcePanel />}
+              </div>
+
+              <PromptPanel />
             </div>
           </div>
-        </div>
+        )}
       </div>
 
       <DragOverlay>

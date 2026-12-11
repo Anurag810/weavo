@@ -5,6 +5,7 @@ import { ROOT_ID, getCatalogEntry, isContainerType } from "./schema-tree.js";
 import { useBuilder } from "./BuilderProvider.jsx";
 
 function nodeSummary(node) {
+  if (node.type === "SchemaRef") return node.props?.schema || "(select child schema)";
   if (node.props?.label) return node.props.label;
   if (node.props?.placeholder) return node.props.placeholder;
   if (typeof node.text === "string" && node.text) {
