@@ -73,7 +73,7 @@
             },
             {
               "type": "Card.Body",
-              "children": "Visual schema builder at #/playground with live preview, JSON editor, data-source bindings, and save-to-disk. Theme editor at #/theme-editor for custom .theme.json artifacts."
+              "children": "Visual schema builder at #/playground with full-width responsive preview, Child Fragment composition, WeavoAI prompt-to-schema, data-source bindings, and save-to-disk. Theme editor at #/theme-editor for custom .theme.json artifacts."
             }
           ]
         },

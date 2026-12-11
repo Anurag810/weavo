@@ -1,0 +1,60 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-hero",
+    "direction": "column"
+  },
+  "children": [
+    {
+      "type": "Badge",
+      "props": {
+        "variant": "info"
+      },
+      "children": "Coming Soon · WeavoAI Integration"
+    },
+    {
+      "type": "h1",
+      "props": {
+        "className": "weavo-landing-title"
+      },
+      "children": "Your schema-aware AI assistant"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-subtitle"
+      },
+      "children": "Ask questions about components, generate schema snippets, and get guided help building Weavo interfaces — powered by WeavoAI."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-open-source",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "Badge",
+          "props": {
+            "variant": "primary"
+          },
+          "children": "Schema Context"
+        },
+        {
+          "type": "Badge",
+          "props": {
+            "variant": "success"
+          },
+          "children": "Local LLM"
+        },
+        {
+          "type": "Badge",
+          "props": {
+            "variant": "warning"
+          },
+          "children": "In Development"
+        }
+      ]
+    }
+  ]
+}

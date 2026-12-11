@@ -1,4 +1,4 @@
-import { ComponentMap } from "../../components";
+import { COMPONENT_TYPES } from "./component-types.js";
 import listenerRegistry from "../events/listeners.js";
 import { resolveListener } from "../events/event-handlers.js";
 
@@ -21,7 +21,7 @@ function isPlainObject(value) {
 }
 
 function isKnownType(type) {
-  return type in ComponentMap || HTML_TAGS.has(type.toLowerCase());
+  return COMPONENT_TYPES.has(type) || HTML_TAGS.has(type.toLowerCase());
 }
 
 function validateListeners(listeners, path, errors) {

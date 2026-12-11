@@ -1,4 +1,5 @@
-import { createContext, useContext, useMemo, useReducer, useRef } from "react";
+import { createContext, useContext, useMemo, useReducer, useRef, useState } from "react";
+import { applyHistory } from "./builder-history.js";
 import {
   ROOT_ID,
   addNode,
@@ -14,6 +15,8 @@ const BuilderContext = createContext(null);
 const initialState = {
   nodes: [],
   selectedId: null,
+  past: [],
+  future: [],
 };
 
 function reducer(state, action) {
@@ -54,8 +57,14 @@ function reducer(state, action) {
   }
 }
 
+function historyReducer(state, action) {
+  return applyHistory(state, action, reducer);
+}
+
 export function BuilderProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, initialState);
+  const [state, dispatch] = useReducer(historyReducer, initialState);
+  // True while the canvas holds an AI draft that has not been saved to the weave.
+  const [draftPending, setDraftPending] = useState(false);
 
   // dispatch is stable, so the action creators only need to be built once.
   const actionsRef = useRef(null);
@@ -69,6 +78,8 @@ export function BuilderProvider({ children }) {
       select: (nodeId) => dispatch({ type: "SELECT", nodeId }),
       load: (schema) => dispatch({ type: "LOAD", schema }),
       clear: () => dispatch({ type: "CLEAR" }),
+      undo: () => dispatch({ type: "UNDO" }),
+      redo: () => dispatch({ type: "REDO" }),
     };
   }
 
@@ -76,9 +87,13 @@ export function BuilderProvider({ children }) {
     () => ({
       nodes: state.nodes,
       selectedId: state.selectedId,
+      canUndo: state.past.length > 0,
+      canRedo: state.future.length > 0,
+      draftPending,
+      setDraftPending,
       ...actionsRef.current,
     }),
-    [state.nodes, state.selectedId]
+    [state.nodes, state.selectedId, state.past.length, state.future.length, draftPending]
   );
 
   return <BuilderContext.Provider value={value}>{children}</BuilderContext.Provider>;

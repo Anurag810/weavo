@@ -1,0 +1,71 @@
+{
+  "type": "Section",
+  "props": {
+    "className": "weavo-landing-section",
+    "id": "roadmap"
+  },
+  "children": [
+    {
+      "type": "h2",
+      "props": {
+        "className": "weavo-landing-section-title"
+      },
+      "children": "What's Next"
+    },
+    {
+      "type": "p",
+      "props": {
+        "className": "weavo-landing-section-desc"
+      },
+      "children": "The v0.3 milestone connects this interface to Express and WeavoAI for real-time, context-aware responses."
+    },
+    {
+      "type": "Section",
+      "props": {
+        "className": "weavo-landing-showcase",
+        "direction": "row"
+      },
+      "children": [
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Express API"
+            },
+            {
+              "type": "Card.Body",
+              "children": "REST endpoints for chat, schema suggestions, and session history."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "WeavoAI Models"
+            },
+            {
+              "type": "Card.Body",
+              "children": "Connect OpenAI-compatible LLMs via .env with deterministic caching."
+            }
+          ]
+        },
+        {
+          "type": "Card",
+          "children": [
+            {
+              "type": "Card.Header",
+              "children": "Schema Context"
+            },
+            {
+              "type": "Card.Body",
+              "children": "The assistant understands Weavo components, Weaves, and listener patterns."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,8 +1,13 @@
+import { useWeave } from "../../runtime/WeaveProvider.jsx";
 import { findNode, getCatalogEntry } from "./schema-tree.js";
 import { useBuilder } from "./BuilderProvider.jsx";
 
 export function PropsPanel() {
+  const { weave } = useWeave();
   const { nodes, selectedId, updateProps, updateText } = useBuilder();
+  const childSchemas = Object.entries(weave?.schemas ?? {}).filter(
+    ([, entry]) => entry?.isChild === true
+  );
 
   const node = selectedId ? findNode(nodes, selectedId) : null;
 
@@ -30,7 +35,20 @@ export function PropsPanel() {
           return (
             <label key={field.key} className="weavo-pg-field">
               <span className="weavo-pg-field-label">{field.label}</span>
-              {field.type === "select" ? (
+              {field.type === "childSchema" ? (
+                <select
+                  className="weavo-pg-field-input"
+                  value={value}
+                  onChange={(e) => updateProps(node.id, { [field.key]: e.target.value })}
+                >
+                  <option value="">Select child schema…</option>
+                  {childSchemas.map(([id, schemaEntry]) => (
+                    <option key={id} value={id}>
+                      {schemaEntry.title ?? id} ({id})
+                    </option>
+                  ))}
+                </select>
+              ) : field.type === "select" ? (
                 <select
                   className="weavo-pg-field-input"
                   value={value}

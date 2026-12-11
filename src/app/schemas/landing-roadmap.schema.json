@@ -93,7 +93,7 @@
             },
             {
               "type": "Card.Body",
-              "children": "Drag-and-drop builder with data bindings, live preview, schema save API, and theme editor with export/import."
+              "children": "Drag-and-drop builder with data bindings, full-width Desktop/Tablet/Mobile preview, WeavoAI prompt box, schema save API, and theme editor."
             },
             {
               "type": "Card.Footer",
@@ -121,7 +121,7 @@
             },
             {
               "type": "Card.Body",
-              "children": "Full builder MVP — undo/redo, import/export, child schema refs for JSON shortening."
+              "children": "Full builder MVP — undo/redo, import/export, Child Fragment (SchemaRef) composition, and WeavoAI prompt-to-schema."
             },
             {
               "type": "Card.Footer",
