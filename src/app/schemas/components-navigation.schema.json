@@ -127,7 +127,7 @@
             },
             {
               "type": "ListItem",
-              "children": "Express + Ollama AI integration ready"
+              "children": "Express + WeavoAI integration ready"
             }
           ]
         }

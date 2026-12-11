@@ -82,7 +82,7 @@
             },
             {
               "type": "Card.Body",
-              "children": "Connect Express APIs, Ollama AI, and future theme endpoints from one UI layer."
+              "children": "Connect Express APIs, WeavoAI, and future theme endpoints from one UI layer."
             }
           ]
         }

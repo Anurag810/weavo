@@ -12,7 +12,7 @@
     },
     {
       "type": "Modal.Body",
-      "children": "Weavo AI assistance will be available soon. The chat interface below is a preview — full Ollama integration is planned for the v0.3 release."
+      "children": "Weavo AI assistance will be available soon. The chat interface below is a preview — full WeavoAI integration is planned for the v0.3 release."
     },
     {
       "type": "Modal.Footer",

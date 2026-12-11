@@ -17,7 +17,7 @@
       "props": {
         "className": "weavo-landing-section-desc"
       },
-      "children": "The v0.3 milestone connects this interface to Express and Ollama for real-time, context-aware responses."
+      "children": "The v0.3 milestone connects this interface to Express and WeavoAI for real-time, context-aware responses."
     },
     {
       "type": "Section",
@@ -44,11 +44,11 @@
           "children": [
             {
               "type": "Card.Header",
-              "children": "Ollama Models"
+              "children": "WeavoAI Models"
             },
             {
               "type": "Card.Body",
-              "children": "Run local LLMs with full privacy — no external API keys required."
+              "children": "Connect OpenAI-compatible LLMs via .env with deterministic caching."
             }
           ]
         },

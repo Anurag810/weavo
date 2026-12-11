@@ -10,7 +10,7 @@
       "props": {
         "variant": "info"
       },
-      "children": "Coming Soon · Ollama Integration"
+      "children": "Coming Soon · WeavoAI Integration"
     },
     {
       "type": "h1",
@@ -24,7 +24,7 @@
       "props": {
         "className": "weavo-landing-subtitle"
       },
-      "children": "Ask questions about components, generate schema snippets, and get guided help building Weavo interfaces — powered by local Ollama models."
+      "children": "Ask questions about components, generate schema snippets, and get guided help building Weavo interfaces — powered by WeavoAI."
     },
     {
       "type": "Section",
